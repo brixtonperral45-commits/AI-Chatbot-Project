@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Chat - PCDS Chatbot{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <div class="row h-100 g-0">
+        <!-- Sidebar -->
+        <div class="col-lg-3 bg-light border-end" style="min-height: 100vh; overflow-y: auto;">
+            <div class="p-3">
+                <a href="{% url 'chat:create_new_session' %}" class="btn btn-primary w-100 mb-3">
+                    <i class="fas fa-plus me-2"></i>New Chat
+                </a>
+
+                <div class="chat-history">
+                    <h6 class="text-muted mb-3">Recent Chats</h6>
+                    {% if chat_sessions %}
+                    <div class="list-group">
+                        {% for session in chat_sessions %}
+                        <a href="{% url 'chat:session_detail' session.id %}" 
+                           class="list-group-item list-group-item-action {% if session.id == current_session.id %}active{% endif %}">
+                            <div class="d-flex justify-content-between">
+                                <small>{{ session.started_at|date:"M d, H:i" }}</small>
+                                <small class="text-muted">{{ session.started_at|date:"M d" }}</small>
+                            </div>
+                            <small class="text-muted d-block">{{ session.total_messages }} messages</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-muted small">No chat history yet</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="col-lg-9 d-flex flex-column" style="height: 100vh;">
+            <!-- Header -->
+            <div class="bg-white border-bottom p-3 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0">PCDS Chatbot</h5>
+                        {% if current_session %}
+                        <small class="text-muted">{{ current_session.started_at|date:"M d, Y" }}</small>
+                        {% else %}
+                        <small class="text-muted">Start a new conversation</small>
+                        {% endif %}
+                    </div>
+                    <div class="btn-group" role="group">
+                        <a href="{% url 'chat:chat_history' %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-history"></i> History
+                        </a>
+                        <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline-secondary">
+                            <i class="fas fa-user"></i> Profile
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="flex-grow-1 overflow-y-auto p-4" id="chat-messages" style="background-color: #f8f9fa;">
+                {% if messages_list %}
+                    {% for message in messages_list %}
+                    <div class="d-flex mb-3 {% if message.sender == 'user' %}justify-content-end{% else %}justify-content-start{% endif %}">
+                        <div class="{% if message.sender == 'user' %}bg-primary text-white{% else %}bg-white border{% endif %} rounded-lg p-3" style="max-width: 60%;">
+                            <p class="mb-0">{{ message.content }}</p>
+                            <small class="{% if message.sender == 'user' %}text-light{% else %}text-muted{% endif %}">
+                                {{ message.timestamp|date:"H:i" }}
+                            </small>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="text-center mt-5">
+                    <i class="fas fa-comments fa-3x text-muted mb-3" style="opacity: 0.3;"></i>
+                    <p class="text-muted">No messages yet. Start typing below to begin the conversation!</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Input Area -->
+            <div class="bg-white border-top p-3 shadow-sm">
+                <!-- Model Selector -->
+                <div class="model-selector mb-3">
+                    <label for="model-select" class="form-label">
+                        <i class="fas fa-brain me-1"></i>Choose AI Model:
+                    </label>
+                    <select class="form-select" id="model-select">
+                        <option value="deepseek-r1:8b">🤖 Deepseek R1 (Smart, ~50s)</option>
+                        <option value="llama3:8b">⚡ Llama 3 (Fast, ~10s)</option>
+                    </select>
+                </div>
+
+                <form id="chat-form">
+                    <div class="input-group">
+                        <input type="text" class="form-control form-control-lg" 
+                               id="chat-input" name="content" 
+                               placeholder="Type your message here..." 
+                               autocomplete="off">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                        <button class="btn btn-outline-secondary" type="button" id="voice-btn" title="Voice input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </form>
+                <small class="text-muted d-block mt-2">
+                    <i class="fas fa-info-circle"></i> Chat with our AI assistant for answers to your questions.
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Chat Offcanvas -->
+<div class="offcanvas offcanvas-start" tabindex="-1" id="newChatOffcanvas">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Start New Chat</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <div class="alert alert-info" role="alert">
+            <i class="fas fa-info-circle"></i> A new chat will be automatically created when you send your first message.
+        </div>
+    </div>
+</div>
+
+<style>
+    .rounded-lg {
+        border-radius: 0.75rem;
+    }
+
+    #chat-messages {
+        scroll-behavior: smooth;
+    }
+
+    .list-group-item-action:hover {
+        background-color: #e9ecef;
+    }
+</style>
+
+<script>
+document.getElementById('voice-btn').addEventListener('click', function() {
+    // Placeholder for voice input functionality
+    alert('Voice input will be implemented soon!');
+});
+
+// Set current session ID for AJAX send
+window.currentSessionId = {% if current_session %}{{ current_session.id }}{% else %}null{% endif %};
+</script>
+{% endblock %}

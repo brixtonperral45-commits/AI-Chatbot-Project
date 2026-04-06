@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - PCDS School Chatbot</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-robot me-2"></i>
+                <span class="fw-bold">PCDS</span> Chatbot
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="../pages/chat.html">
+                    <i class="fas fa-comments me-1"></i>Chat
+                </a>
+                <a class="nav-link" href="../pages/history.html">
+                    <i class="fas fa-history me-1"></i>History
+                </a>
+                <a class="nav-link" href="../pages/profile.html">
+                    <i class="fas fa-user me-1"></i>Profile
+                </a>
+                <a class="nav-link active" href="../pages/about.html">
+                    <i class="fas fa-info-circle me-1"></i>About
+                </a>
+                <a class="nav-link" href="#" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-primary text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold mb-4">About PCDS Chatbot</h1>
+                    <p class="lead mb-4">
+                        Empowering education through intelligent conversation. Our AI-powered chatbot provides instant access to information about PCDS School, helping students, parents, and staff navigate the educational journey with ease.
+                    </p>
+                    <a href="../pages/chat.html" class="btn btn-light btn-lg">
+                        <i class="fas fa-comments me-2"></i>Start Chatting
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <i class="fas fa-robot fa-10x text-white-50"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Our Mission</h2>
+                    <p class="lead">
+                        To revolutionize educational communication by providing instant, accurate, and personalized assistance to the PCDS community through cutting-edge AI technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2>Key Features</h2>
+                    <p class="lead">Discover what makes PCDS Chatbot special</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">AI-Powered Intelligence</h5>
+                            <p class="card-text">
+                                Advanced artificial intelligence that understands context and provides relevant, accurate responses to your questions.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">24/7 Availability</h5>
+                            <p class="card-text">
+                                Get instant answers anytime, day or night. No waiting for office hours or email responses.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-users fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Personalized Experience</h5>
+                            <p class="card-text">
+                                Tailored responses based on your role (student, parent, staff) and conversation history.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-mobile-alt fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Mobile Friendly</h5>
+                            <p class="card-text">
+                                Fully responsive design that works perfectly on smartphones, tablets, and desktop computers.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Secure & Private</h5>
+                            <p class="card-text">
+                                Your conversations are encrypted and private. We prioritize data security and user privacy.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body text-center">
+                            <i class="fas fa-language fa-3x text-primary mb-3"></i>
+                            <h5 class="card-title">Multi-language Support</h5>
+                            <p class="card-text">
+                                Communicate in multiple languages to ensure accessibility for all members of our diverse community.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2>Technology Behind PCDS Chatbot</h2>
+                    <p class="lead">Built with cutting-edge technology for optimal performance</p>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="tech-item">
+                        <h5><i class="fab fa-python text-primary me-2"></i>Django Backend</h5>
+                        <p>Robust and scalable backend built with Django framework, ensuring reliability and security.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tech-item">
+                        <h5><i class="fas fa-brain text-primary me-2"></i>Ollama AI</h5>
+                        <p>Powered by advanced Ollama AI models for natural language understanding and generation.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tech-item">
+                        <h5><i class="fab fa-js text-primary me-2"></i>Modern JavaScript</h5>
+                        <p>Responsive frontend built with modern JavaScript, ensuring smooth user interactions.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tech-item">
+                        <h5><i class="fas fa-database text-primary me-2"></i>PostgreSQL Database</h5>
+                        <p>High-performance database for storing user data, chat history, and system information.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tech-item">
+                        <h5><i class="fas fa-server text-primary me-2"></i>Docker Containers</h5>
+                        <p>Containerized deployment for easy scaling and consistent environments.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="tech-item">
+                        <h5><i class="fas fa-lock text-primary me-2"></i>Security First</h5>
+                        <p>End-to-end encryption and security best practices to protect user data.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2>Our Team</h2>
+                    <p class="lead">Meet the people behind PCDS Chatbot</p>
+                </div>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <div class="avatar-circle mx-auto mb-3">
+                                <i class="fas fa-user fa-3x text-primary"></i>
+                            </div>
+                            <h5>Development Team</h5>
+                            <p class="text-muted">Skilled developers and AI engineers</p>
+                            <p>Dedicated professionals working to create innovative educational technology solutions.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <div class="avatar-circle mx-auto mb-3">
+                                <i class="fas fa-graduation-cap fa-3x text-primary"></i>
+                            </div>
+                            <h5>Educational Experts</h5>
+                            <p class="text-muted">PCDS faculty and staff</p>
+                            <p>Subject matter experts ensuring the chatbot provides accurate educational information.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm text-center">
+                        <div class="card-body">
+                            <div class="avatar-circle mx-auto mb-3">
+                                <i class="fas fa-users fa-3x text-primary"></i>
+                            </div>
+                            <h5>Community</h5>
+                            <p class="text-muted">Students, parents, and staff</p>
+                            <p>Our users provide valuable feedback that helps us continuously improve the system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto text-center">
+                    <h2 class="mb-4">Get in Touch</h2>
+                    <p class="lead mb-4">
+                        Have questions about PCDS Chatbot? We'd love to hear from you.
+                    </p>
+                    <div class="row g-3 justify-content-center">
+                        <div class="col-auto">
+                            <a href="mailto:info@pcds.edu.ph" class="btn btn-outline-primary">
+                                <i class="fas fa-envelope me-2"></i>Email Us
+                            </a>
+                        </div>
+                        <div class="col-auto">
+                            <a href="../pages/help.html" class="btn btn-outline-primary">
+                                <i class="fas fa-question-circle me-2"></i>Help Center
+                            </a>
+                        </div>
+                        <div class="col-auto">
+                            <a href="../pages/chat.html" class="btn btn-primary">
+                                <i class="fas fa-comments me-2"></i>Start Chat
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 PCDS School. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-white me-3">Privacy Policy</a>
+                    <a href="#" class="text-white">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+
+    <script>
+        // About page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Logout
+            const logoutBtn = Utils.$('#logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (window.auth && window.auth.logout) {
+                        window.auth.logout();
+                    } else {
+                        Utils.showToast('Logged out successfully!', 'success');
+                        setTimeout(() => {
+                            window.location.href = '../index.html';
+                        }, 1000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

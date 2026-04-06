@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Chat - PCDS Chatbot{% endblock %}
+
+{% block content %}
+<div class="container-fluid h-100">
+    <div class="row h-100 g-0">
+        <!-- Sidebar -->
+        <div class="col-lg-3 bg-light border-end" style="min-height: 100vh; overflow-y: auto;">
+            <div class="p-3">
+                <a href="{% url 'chat:chat_home' %}" class="btn btn-primary w-100 mb-3">
+                    <i class="fas fa-plus me-2"></i>New Chat
+                </a>
+
+                <div class="chat-history">
+                    <h6 class="text-muted mb-3">Recent Chats</h6>
+                    <div class="list-group">
+                        {% for session in recent_sessions %}
+                        <a href="{% url 'chat:session_detail' session.id %}" 
+                           class="list-group-item list-group-item-action {% if session.id == current_session.id %}active{% endif %}">
+                            <div class="d-flex justify-content-between">
+                                <small>{{ session.started_at|date:"M d, H:i" }}</small>
+                                <small class="text-muted">{{ session.started_at|date:"M d" }}</small>
+                            </div>
+                            <small class="text-muted d-block">{{ session.total_messages }} messages</small>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="col-lg-9 d-flex flex-column" style="height: 100vh;">
+            <!-- Header -->
+            <div class="bg-white border-bottom p-3 shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0">Chat Session</h5>
+                        <small class="text-muted">{{ current_session.started_at|date:"M d, Y H:i" }}</small>
+                    </div>
+                    <div class="btn-group" role="group">
+                        <a href="{% url 'chat:create_new_session' %}" class="btn btn-sm btn-outline-success">
+                            <i class="fas fa-plus"></i> New Chat
+                        </a>
+                        <a href="{% url 'chat:chat_history' %}" class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-history"></i>
+                        </a>
+                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="if(confirm('Delete this chat?')) { document.getElementById('delete-form').submit(); }">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages Area -->
+            <div class="flex-grow-1 overflow-y-auto p-4" id="chat-messages" style="background-color: #f8f9fa;">
+                {% if messages_list %}
+                    {% for message in messages_list %}
+                    <div class="d-flex mb-3 {% if message.sender == 'user' %}justify-content-end{% else %}justify-content-start{% endif %}">
+                        <div class="{% if message.sender == 'user' %}bg-primary text-white{% else %}bg-white border{% endif %} rounded-lg p-3" style="max-width: 70%;">
+                            <p class="mb-2">{{ message.content }}</p>
+                            <small class="{% if message.sender == 'user' %}text-light{% else %}text-muted{% endif %}">
+                                {{ message.timestamp|date:"H:i" }}
+                            </small>
+                            
+                            {% if message.sender == 'assistant' %}
+                            <div class="mt-2 pt-2 border-top border-muted">
+                                <button class="btn btn-sm btn-light" onclick="copyMessage(this)">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="text-center mt-5">
+                    <i class="fas fa-comments fa-3x text-muted mb-3" style="opacity: 0.3;"></i>
+                    <p class="text-muted">Start typing below to begin the conversation!</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Input Area -->
+            <div class="bg-white border-top p-3 shadow-sm">
+                <form method="post" id="chat-form">
+                    {% csrf_token %}
+                    <div class="input-group">
+                        <input type="text" class="form-control form-control-lg" 
+                               id="chat-input" name="content" 
+                               placeholder="Type your message here..." 
+                               autocomplete="off">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Form (Hidden) -->
+<form id="delete-form" method="post" action="{% url 'chat:delete_session' current_session.id %}" style="display: none;">
+    {% csrf_token %}
+</form>
+
+<style>
+    .rounded-lg {
+        border-radius: 0.75rem;
+    }
+
+    #chat-messages {
+        scroll-behavior: smooth;
+    }
+</style>
+
+<script>
+function copyMessage(button) {
+    const message = button.parentElement.parentElement.querySelector('p').innerText;
+    navigator.clipboard.writeText(message);
+    button.innerText = '✓ Copied';
+    setTimeout(() => {
+        button.innerHTML = '<i class="fas fa-copy"></i> Copy';
+    }, 2000);
+}
+
+// Auto-scroll to bottom and setup session id on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const chatMessages = document.getElementById('chat-messages');
+    if (chatMessages) {
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    window.currentSessionId = {{ current_session.id }};
+});
+</script>
+{% endblock %}

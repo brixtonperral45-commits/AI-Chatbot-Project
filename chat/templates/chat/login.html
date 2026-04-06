@@ -1,0 +1,26 @@
+{% extends "chat/base.html" %}
+
+{% block title %}Login | PCDS Chatbot{% endblock %}
+
+{% block content %}
+<h2>Login</h2>
+
+{% if messages %}
+<ul class="messages">
+    {% for message in messages %}
+    <li class="message message--error">{{ message }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+<form method="post" class="login-form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Sign in</button>
+</form>
+
+<p>
+    If you don't have an account yet, create a superuser:
+    <code>python manage.py createsuperuser</code>
+</p>
+{% endblock %}

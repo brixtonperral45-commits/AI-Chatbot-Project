@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCDS School Chatbot</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-robot me-2"></i>
+                <span class="fw-bold">PCDS</span> Chatbot
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="fas fa-home me-1"></i>Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/chat.html">
+                            <i class="fas fa-comment me-1"></i>Chat
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pages/history.html">
+                            <i class="fas fa-history me-1"></i>History
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle me-1"></i>
+                            <span id="username-display">Guest</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="pages/profile.html">
+                                <i class="fas fa-user me-2"></i>Profile
+                            </a></li>
+                            <li><a class="dropdown-item" href="#" id="theme-toggle">
+                                <i class="fas fa-moon me-2"></i>Dark Mode
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logout-btn">
+                                <i class="fas fa-sign-out-alt me-2"></i>Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6 animate__animated animate__fadeInLeft">
+                    <h1 class="display-3 fw-bold mb-4">
+                        Welcome to <span class="text-primary">PCDS</span><br>School Assistant
+                    </h1>
+                    <p class="lead mb-4">
+                        Your 24/7 AI-powered assistant for all things PCDS.
+                        Get instant answers about admissions, schedules, requirements, and more!
+                    </p>
+
+                    <div class="features mb-5">
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Instant answers to common questions
+                        </div>
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Powered by advanced AI (Llama 3)
+                        </div>
+                        <div class="feature-item mb-3">
+                            <i class="fas fa-check-circle text-success me-2"></i>
+                            Available 24/7, even during holidays
+                        </div>
+                    </div>
+
+                    <div class="cta-buttons">
+                        <a href="pages/chat.html" class="btn btn-primary btn-lg me-3">
+                            <i class="fas fa-comment me-2"></i>Start Chatting
+                        </a>
+                        <a href="#how-it-works" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>See How It Works
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 animate__animated animate__fadeInRight">
+                    <div class="hero-image text-center">
+                        <img src="https://via.placeholder.com/500x400" alt="Chatbot Illustration" class="img-fluid">
+                        <div class="chat-preview mt-4 p-4 bg-white rounded-4 shadow">
+                            <div class="d-flex mb-3">
+                                <div class="bot-avatar bg-primary text-white rounded-circle p-2 me-2">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div class="bot-message bg-light p-3 rounded-3">
+                                    Hello! How can I help you today?
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-end mb-3">
+                                <div class="user-message bg-primary text-white p-3 rounded-3">
+                                    What are the admission requirements?
+                                </div>
+                                <div class="user-avatar bg-secondary text-white rounded-circle p-2 ms-2">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-5">How It Works</h2>
+
+            <div class="row">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="step-card p-4 bg-white rounded-4 shadow-sm">
+                        <div class="step-number bg-primary text-white rounded-circle mb-3">1</div>
+                        <i class="fas fa-keyboard fa-3x text-primary mb-3"></i>
+                        <h4>Type Your Question</h4>
+                        <p>Ask anything about PCDS - admissions, schedules, events, or requirements.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 text-center mb-4">
+                    <div class="step-card p-4 bg-white rounded-4 shadow-sm">
+                        <div class="step-number bg-primary text-white rounded-circle mb-3">2</div>
+                        <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+                        <h4>AI Processes Query</h4>
+                        <p>Our AI checks FAQs first, then uses Llama 3 for complex questions.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 text-center mb-4">
+                    <div class="step-card p-4 bg-white rounded-4 shadow-sm">
+                        <div class="step-number bg-primary text-white rounded-circle mb-3">3</div>
+                        <i class="fas fa-reply fa-3x text-primary mb-3"></i>
+                        <h4>Get Instant Answer</h4>
+                        <p>Receive accurate, helpful responses in seconds.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Preview Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5">Frequently Asked Questions</h2>
+
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What are the admission requirements?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Freshman applicants must submit: Form 138, PSA Birth Certificate, 2x2 ID pictures, NCAE result, and Certificate of Good Moral Character.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    When is the enrollment period?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    The enrollment period for next semester is from May 15 to June 15, 2024.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    How do I reset my portal password?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Click "Forgot Password" on the login page and follow the instructions sent to your email.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <a href="pages/chat.html" class="btn btn-primary">
+                            <i class="fas fa-comment me-2"></i>Ask More Questions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-robot me-2"></i>PCDS School Chatbot</h5>
+                    <p>Your intelligent assistant for school-related inquiries.</p>
+                </div>
+                <div class="col-md-3">
+                    <h6>Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="pages/chat.html" class="text-white-50">Chat</a></li>
+                        <li><a href="pages/history.html" class="text-white-50">History</a></li>
+                        <li><a href="pages/profile.html" class="text-white-50">Profile</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h6>Contact</h6>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i>support@pcds.edu.ph</li>
+                        <li><i class="fas fa-phone me-2"></i>(046) 123-4567</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center">
+                <small>&copy; 2024 PCDS School Chatbot. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

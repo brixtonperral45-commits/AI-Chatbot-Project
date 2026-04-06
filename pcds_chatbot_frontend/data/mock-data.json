@@ -1,0 +1,172 @@
+{
+  "faqs": [
+    {
+      "id": 1,
+      "category": "Admissions",
+      "question": "What are the admission requirements for freshmen?",
+      "answer": "Freshman applicants must submit the following documents:\n\n• Form 138 (Report Card)\n• PSA Birth Certificate\n• 2x2 ID pictures (4 copies)\n• NCAE result (if available)\n• Certificate of Good Moral Character\n• Medical Certificate\n\nThe application fee is ₱500.00 and the entrance exam is scheduled every Saturday.",
+      "keywords": ["admission", "requirements", "freshmen", "documents", "application"]
+    },
+    {
+      "id": 2,
+      "category": "Admissions",
+      "question": "When is the enrollment period?",
+      "answer": "The enrollment period for the Academic Year 2024-2025 is as follows:\n\n• First Semester: May 15 - June 15, 2024\n• Second Semester: November 15 - December 15, 2024\n• Summer: April 15 - May 15, 2025\n\nLate enrollment is allowed until 2 weeks after the official start date with a penalty fee of ₱500.00.",
+      "keywords": ["enrollment", "period", "dates", "semester", "schedule"]
+    },
+    {
+      "id": 3,
+      "category": "Admissions",
+      "question": "What programs do you offer?",
+      "answer": "PCDS offers the following undergraduate programs:\n\n• Bachelor of Science in Computer Science\n• Bachelor of Science in Information Technology\n• Bachelor of Science in Business Administration\n• Bachelor of Science in Accountancy\n• Bachelor of Science in Education (Major in English/Mathematics)\n• Bachelor of Arts in Communication\n\nEach program has specific curriculum requirements and career paths.",
+      "keywords": ["programs", "courses", "degrees", "majors", "curriculum"]
+    },
+    {
+      "id": 4,
+      "category": "Student Services",
+      "question": "How do I reset my portal password?",
+      "answer": "To reset your student portal password:\n\n1. Go to the PCDS Student Portal login page\n2. Click on 'Forgot Password?'\n3. Enter your student ID number and email address\n4. Check your email for the password reset link\n5. Follow the instructions to create a new password\n\nIf you don't receive the email within 5 minutes, check your spam/junk folder.",
+      "keywords": ["password", "reset", "portal", "login", "forgot"]
+    },
+    {
+      "id": 5,
+      "category": "Student Services",
+      "question": "How can I view my class schedule?",
+      "answer": "You can view your class schedule through the Student Portal:\n\n1. Log in to your student account\n2. Navigate to 'Academic Records' > 'Class Schedule'\n3. Select the current semester\n4. You can also download a PDF copy for offline viewing\n\nFor schedule changes or conflicts, contact your department head or the registrar's office.",
+      "keywords": ["schedule", "classes", "timetable", "academic", "portal"]
+    },
+    {
+      "id": 6,
+      "category": "Student Services",
+      "question": "What are the library hours?",
+      "answer": "The PCDS Library operates with the following hours:\n\n• Monday - Friday: 7:00 AM - 7:00 PM\n• Saturday: 8:00 AM - 5:00 PM\n• Sunday: Closed\n\nDuring examination periods, the library extends hours until 9:00 PM on weekdays. The library is also closed during holidays and special school events.",
+      "keywords": ["library", "hours", "operating", "study", "books"]
+    },
+    {
+      "id": 7,
+      "category": "Student Services",
+      "question": "How do I apply for a scholarship?",
+      "answer": "To apply for scholarships at PCDS:\n\n1. Academic Scholarships: Automatically considered based on entrance exam results and GWA\n2. Financial Assistance: Submit income tax return, certificate of indigency, and barangay clearance\n3. Athletic Scholarships: Contact the Sports Coordinator\n4. Cultural/Arts Scholarships: Audition or submit portfolio to the Cultural Affairs Office\n\nApplications are accepted year-round, but priority is given to those submitted before enrollment.",
+      "keywords": ["scholarship", "financial", "aid", "assistance", "grants"]
+    },
+    {
+      "id": 8,
+      "category": "Campus Life",
+      "question": "What clubs and organizations are available?",
+      "answer": "PCDS offers a variety of student organizations:\n\nAcademic Clubs:\n• Computer Science Society\n• Business Club\n• Education Society\n\nCultural Clubs:\n• Dance Troupe\n• Choir\n• Theater Arts Guild\n\nSports Clubs:\n• Basketball Team\n• Volleyball Team\n• Badminton Club\n\nReligious Organizations:\n• Campus Crusade for Christ\n• Muslim Students Association\n\nJoining clubs enhances your college experience and develops leadership skills!",
+      "keywords": ["clubs", "organizations", "student", "activities", "campus"]
+    },
+    {
+      "id": 9,
+      "category": "Campus Life",
+      "question": "What facilities are available on campus?",
+      "answer": "PCDS campus facilities include:\n\nAcademic Buildings:\n• Modern classrooms with multimedia equipment\n• Computer laboratories\n• Science laboratories\n• Library with online resources\n\nSports Facilities:\n• Basketball court\n• Volleyball court\n• Fitness center\n• Track and field area\n\nOther Amenities:\n• Student cafeteria\n• Chapel\n• Student lounge areas\n• Wi-Fi coverage throughout campus\n• Parking area\n\nAll facilities are well-maintained and accessible to students.",
+      "keywords": ["facilities", "campus", "buildings", "amenities", "infrastructure"]
+    },
+    {
+      "id": 10,
+      "category": "General",
+      "question": "What is the school address and contact information?",
+      "answer": "PCDS Main Campus:\n📍 Polytechnic College of Davao Del Sur\n   Davao City, Philippines\n\nContact Information:\n📞 Telephone: (082) 123-4567\n📱 Mobile: +63 917 123 4567\n📧 Email: info@pcds.edu.ph\n🌐 Website: www.pcds.edu.ph\n\nOffice Hours: Monday - Friday, 8:00 AM - 5:00 PM",
+      "keywords": ["address", "contact", "location", "phone", "email"]
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Admissions",
+      "description": "Information about admission requirements, procedures, and enrollment",
+      "icon": "fas fa-user-plus",
+      "color": "#007bff"
+    },
+    {
+      "id": 2,
+      "name": "Student Services",
+      "description": "Student portal, schedules, library, and academic support",
+      "icon": "fas fa-user-graduate",
+      "color": "#28a745"
+    },
+    {
+      "id": 3,
+      "name": "Campus Life",
+      "description": "Clubs, facilities, events, and student activities",
+      "icon": "fas fa-university",
+      "color": "#ffc107"
+    },
+    {
+      "id": 4,
+      "name": "General",
+      "description": "Contact information, school policies, and general inquiries",
+      "icon": "fas fa-info-circle",
+      "color": "#6c757d"
+    }
+  ],
+  "quickReplies": [
+    "What are the admission requirements?",
+    "When is the enrollment period?",
+    "How do I reset my portal password?",
+    "What programs do you offer?",
+    "How can I view my class schedule?",
+    "What are the library hours?",
+    "How do I apply for a scholarship?",
+    "What clubs and organizations are available?",
+    "What facilities are available on campus?",
+    "What is the school address?"
+  ],
+  "sampleConversations": [
+    {
+      "id": "sample-1",
+      "title": "Admission Inquiry",
+      "messages": [
+        {
+          "id": "msg-1",
+          "type": "user",
+          "content": "What are the admission requirements for freshmen?",
+          "timestamp": "2024-01-15T10:30:00Z"
+        },
+        {
+          "id": "msg-2",
+          "type": "bot",
+          "content": "Freshman applicants must submit the following documents:\n\n• Form 138 (Report Card)\n• PSA Birth Certificate\n• 2x2 ID pictures (4 copies)\n• NCAE result (if available)\n• Certificate of Good Moral Character\n• Medical Certificate\n\nThe application fee is ₱500.00 and the entrance exam is scheduled every Saturday.",
+          "timestamp": "2024-01-15T10:30:05Z"
+        }
+      ]
+    },
+    {
+      "id": "sample-2",
+      "title": "Enrollment Information",
+      "messages": [
+        {
+          "id": "msg-3",
+          "type": "user",
+          "content": "When is the enrollment period?",
+          "timestamp": "2024-01-15T11:00:00Z"
+        },
+        {
+          "id": "msg-4",
+          "type": "bot",
+          "content": "The enrollment period for the Academic Year 2024-2025 is as follows:\n\n• First Semester: May 15 - June 15, 2024\n• Second Semester: November 15 - December 15, 2024\n• Summer: April 15 - May 15, 2025\n\nLate enrollment is allowed until 2 weeks after the official start date with a penalty fee of ₱500.00.",
+          "timestamp": "2024-01-15T11:00:03Z"
+        }
+      ]
+    }
+  ],
+  "systemSettings": {
+    "responseDelay": {
+      "min": 1000,
+      "max": 3000
+    },
+    "maxFileSize": "10MB",
+    "supportedFileTypes": ["pdf", "doc", "docx", "jpg", "png", "txt"],
+    "maxChatHistory": 50,
+    "sessionTimeout": 30,
+    "features": {
+      "voiceInput": true,
+      "fileUpload": true,
+      "chatHistory": true,
+      "quickReplies": true,
+      "feedback": true,
+      "darkMode": true
+    }
+  }
+}

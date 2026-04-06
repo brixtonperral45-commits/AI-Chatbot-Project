@@ -1,0 +1,376 @@
+/* PCDS Chatbot - Responsive Styles */
+/* Author: PCDS Development Team */
+/* Version: 1.0.0 */
+
+/* Extra Small Devices (phones, < 576px) */
+@media (max-width: 575.98px) {
+    :root {
+        --font-size-4xl: 2rem;
+        --font-size-3xl: 1.75rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-xl: 1.25rem;
+    }
+
+    .container {
+        padding-left: var(--spacing-md);
+        padding-right: var(--spacing-md);
+    }
+
+    .hero-section {
+        padding: 60px 0 30px;
+    }
+
+    .hero-section .display-3 {
+        font-size: 2.5rem;
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .hero-section .lead {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .features {
+        text-align: left;
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .features .feature-item {
+        font-size: var(--font-size-base);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+        margin-top: var(--spacing-xl);
+    }
+
+    .cta-buttons .btn {
+        width: 100%;
+        max-width: 300px;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .chat-preview {
+        margin-top: var(--spacing-lg);
+        padding: var(--spacing-lg);
+    }
+
+    .bot-message, .user-message {
+        max-width: 85%;
+        font-size: var(--font-size-sm);
+    }
+
+    .navbar-brand {
+        font-size: var(--font-size-lg);
+    }
+
+    .navbar-nav {
+        margin-top: var(--spacing-lg);
+    }
+
+    .nav-link {
+        padding: var(--spacing-sm) 0;
+        text-align: center;
+    }
+
+    .step-card {
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .step-number {
+        width: 50px;
+        height: 50px;
+        font-size: var(--font-size-lg);
+    }
+
+    footer .row > div {
+        margin-bottom: var(--spacing-xl);
+        text-align: center;
+    }
+}
+
+/* Small Devices (tablets, >= 576px) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .hero-section .display-3 {
+        font-size: 3rem;
+    }
+
+    .hero-section .lead {
+        font-size: var(--font-size-lg);
+    }
+
+    .cta-buttons {
+        justify-content: center;
+    }
+
+    .cta-buttons .btn {
+        margin: 0 var(--spacing-sm);
+    }
+
+    .step-card {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .navbar-collapse {
+        text-align: center;
+    }
+
+    .chat-preview {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+/* Medium Devices (tablets, >= 768px) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .hero-section .display-3 {
+        font-size: 3.5rem;
+    }
+
+    .hero-section .col-lg-6 {
+        margin-bottom: var(--spacing-3xl);
+    }
+
+    .cta-buttons .btn {
+        margin-right: var(--spacing-md);
+    }
+
+    .step-card {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .chat-preview {
+        max-width: 450px;
+    }
+
+    .bot-message, .user-message {
+        max-width: 75%;
+    }
+}
+
+/* Large Devices (desktops, >= 992px) */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .hero-section .display-3 {
+        font-size: 3.75rem;
+    }
+
+    .chat-preview {
+        max-width: 500px;
+    }
+
+    .bot-message, .user-message {
+        max-width: 80%;
+    }
+}
+
+/* Extra Large Devices (large desktops, >= 1200px) */
+@media (min-width: 1200px) {
+    .hero-section .display-3 {
+        font-size: 4rem;
+    }
+
+    .container {
+        max-width: 1200px;
+    }
+
+    .chat-preview {
+        max-width: 550px;
+    }
+
+    .bot-message, .user-message {
+        max-width: 85%;
+    }
+}
+
+/* High-resolution displays */
+@media (min-width: 1400px) {
+    .container {
+        max-width: 1320px;
+    }
+
+    .hero-section .display-3 {
+        font-size: 4.5rem;
+    }
+}
+
+/* Landscape phones and small tablets */
+@media (max-width: 767.98px) and (orientation: landscape) {
+    .hero-section {
+        padding: 40px 0 20px;
+        min-height: auto;
+    }
+
+    .hero-section .row {
+        align-items: flex-start;
+    }
+
+    .hero-section .col-lg-6 {
+        margin-bottom: var(--spacing-xl);
+    }
+
+    .hero-section .display-3 {
+        font-size: 2rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .hero-section .lead {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-md);
+    }
+
+    .features {
+        margin-bottom: var(--spacing-lg);
+    }
+
+    .features .feature-item {
+        font-size: var(--font-size-sm);
+        margin-bottom: var(--spacing-sm);
+    }
+
+    .cta-buttons {
+        margin-top: var(--spacing-lg);
+    }
+
+    .chat-preview {
+        margin-top: var(--spacing-md);
+        padding: var(--spacing-md);
+    }
+}
+
+/* Print styles for mobile */
+@media print and (max-width: 767.98px) {
+    .hero-section {
+        page-break-after: always;
+    }
+
+    .step-card {
+        page-break-inside: avoid;
+    }
+
+    footer {
+        page-break-before: always;
+    }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+    .btn:hover {
+        transform: none;
+    }
+
+    .step-card:hover {
+        transform: none;
+        box-shadow: var(--shadow);
+    }
+
+    .dropdown-item:hover {
+        background-color: var(--primary-light);
+    }
+
+    /* Larger touch targets for mobile */
+    .btn, .nav-link, .dropdown-item {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    .accordion-button {
+        min-height: 48px;
+    }
+}
+
+/* Dark mode responsive adjustments */
+@media (max-width: 767.98px) and (prefers-color-scheme: dark) {
+    [data-theme="dark"] .chat-preview {
+        background-color: var(--secondary-light);
+        border: 1px solid var(--gray);
+    }
+
+    [data-theme="dark"] .step-card {
+        background-color: var(--secondary-light);
+        border-color: var(--medium-gray);
+    }
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .hero-section .animate__animated {
+        animation: none;
+    }
+
+    .chat-preview {
+        animation: none;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --primary-color: #0000ff;
+        --primary-hover: #000080;
+        --success-color: #008000;
+        --danger-color: #ff0000;
+        --warning-color: #ffff00;
+    }
+
+    .btn {
+        border-width: 2px;
+    }
+
+    .accordion-button {
+        border-width: 2px;
+    }
+}
+
+/* Focus visible for keyboard navigation */
+@media (prefers-reduced-motion: no-preference) {
+    .btn:focus-visible,
+    .nav-link:focus-visible,
+    .dropdown-item:focus-visible,
+    .accordion-button:focus-visible {
+        outline: 2px solid var(--primary-color);
+        outline-offset: 2px;
+    }
+}
+
+/* Flexbox fallbacks for older browsers */
+@supports not (display: flex) {
+    .cta-buttons {
+        text-align: center;
+    }
+
+    .cta-buttons .btn {
+        display: inline-block;
+        margin: var(--spacing-sm);
+    }
+
+    .hero-section .row {
+        display: block;
+    }
+
+    .hero-section .col-lg-6 {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* Grid fallbacks */
+@supports not (display: grid) {
+    .features {
+        display: block;
+    }
+
+    .features .feature-item {
+        display: block;
+        margin-bottom: var(--spacing-md);
+    }
+}

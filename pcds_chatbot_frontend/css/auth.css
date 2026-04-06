@@ -1,0 +1,599 @@
+/* PCDS Chatbot - Authentication Styles */
+/* Author: PCDS Development Team */
+/* Version: 1.0.0 */
+
+/* Auth Container */
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);
+    padding: var(--spacing-lg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px;
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    animation: cardSlideIn 0.5s ease-out;
+}
+
+@keyframes cardSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.auth-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--white);
+    padding: var(--spacing-2xl) var(--spacing-xl);
+    text-align: center;
+}
+
+.auth-header h2 {
+    margin: 0;
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+}
+
+.auth-header p {
+    margin: var(--spacing-sm) 0 0;
+    opacity: 0.9;
+    font-size: var(--font-size-base);
+}
+
+.auth-body {
+    padding: var(--spacing-2xl);
+}
+
+.auth-form {
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-lg);
+}
+
+.form-label {
+    display: block;
+    margin-bottom: var(--spacing-sm);
+    font-weight: 600;
+    color: var(--black);
+    font-size: var(--font-size-sm);
+}
+
+.form-control {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray);
+    border-radius: var(--border-radius-lg);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    transition: all var(--transition-fast);
+    background: var(--white);
+    color: var(--black);
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.form-control::placeholder {
+    color: var(--secondary-color);
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger-color);
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+}
+
+.invalid-feedback {
+    display: block;
+    color: var(--danger-color);
+    font-size: var(--font-size-sm);
+    margin-top: var(--spacing-xs);
+}
+
+.form-check {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.form-check-input {
+    width: 18px;
+    height: 18px;
+    margin-right: var(--spacing-sm);
+    border: 2px solid var(--gray);
+    border-radius: var(--border-radius-sm);
+    background: var(--white);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.form-check-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+}
+
+.form-check-label {
+    font-size: var(--font-size-sm);
+    color: var(--dark-gray);
+    cursor: pointer;
+    margin-bottom: 0;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+    background: var(--primary-color);
+    border: none;
+    border-radius: var(--border-radius-lg);
+    color: var(--white);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.auth-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+.auth-btn:disabled {
+    background: var(--secondary-color);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.auth-btn .spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--white);
+    animation: spin 1s linear infinite;
+}
+
+.auth-links {
+    text-align: center;
+    margin-top: var(--spacing-xl);
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--gray);
+}
+
+.auth-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color var(--transition-fast);
+}
+
+.auth-links a:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.auth-links .divider {
+    margin: 0 var(--spacing-md);
+    color: var(--secondary-color);
+}
+
+/* Social Login */
+.social-login {
+    margin-bottom: var(--spacing-xl);
+}
+
+.social-login-title {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    position: relative;
+    color: var(--dark-gray);
+    font-size: var(--font-size-sm);
+}
+
+.social-login-title::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gray);
+    z-index: 1;
+}
+
+.social-login-title span {
+    background: var(--white);
+    padding: 0 var(--spacing-md);
+    position: relative;
+    z-index: 2;
+}
+
+.social-btn {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 2px solid var(--gray);
+    border-radius: var(--border-radius-lg);
+    background: var(--white);
+    color: var(--black);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.social-btn:hover {
+    border-color: var(--primary-color);
+    background: var(--primary-light);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+.social-btn.google {
+    border-color: #ea4335;
+    color: #ea4335;
+}
+
+.social-btn.google:hover {
+    background: #ea4335;
+    color: var(--white);
+}
+
+.social-btn.facebook {
+    border-color: #1877f2;
+    color: #1877f2;
+}
+
+.social-btn.facebook:hover {
+    background: #1877f2;
+    color: var(--white);
+}
+
+.social-btn.microsoft {
+    border-color: #00bcf2;
+    color: #00bcf2;
+}
+
+.social-btn.microsoft:hover {
+    background: #00bcf2;
+    color: var(--white);
+}
+
+/* Password Strength Indicator */
+.password-strength {
+    margin-top: var(--spacing-sm);
+}
+
+.password-strength-bar {
+    height: 4px;
+    background: var(--gray);
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+    margin-bottom: var(--spacing-xs);
+}
+
+.password-strength-fill {
+    height: 100%;
+    transition: all var(--transition-normal);
+    border-radius: var(--border-radius-sm);
+}
+
+.password-strength-fill.weak {
+    background: var(--danger-color);
+    width: 33%;
+}
+
+.password-strength-fill.medium {
+    background: var(--warning-color);
+    width: 66%;
+}
+
+.password-strength-fill.strong {
+    background: var(--success-color);
+    width: 100%;
+}
+
+.password-strength-text {
+    font-size: var(--font-size-xs);
+    font-weight: 500;
+}
+
+.password-strength-text.weak {
+    color: var(--danger-color);
+}
+
+.password-strength-text.medium {
+    color: var(--warning-color);
+}
+
+.password-strength-text.strong {
+    color: var(--success-color);
+}
+
+/* OTP Input */
+.otp-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin: var(--spacing-xl) 0;
+}
+
+.otp-input {
+    width: 50px;
+    height: 50px;
+    text-align: center;
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    border: 2px solid var(--gray);
+    border-radius: var(--border-radius-lg);
+    background: var(--white);
+    color: var(--black);
+    transition: all var(--transition-fast);
+}
+
+.otp-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.1);
+}
+
+.otp-input.filled {
+    border-color: var(--success-color);
+    background: var(--success-light);
+}
+
+/* Forgot Password */
+.forgot-password {
+    text-align: right;
+    margin-top: var(--spacing-sm);
+}
+
+.forgot-password a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* Terms and Conditions */
+.terms-checkbox {
+    margin-bottom: var(--spacing-lg);
+}
+
+.terms-text {
+    font-size: var(--font-size-sm);
+    color: var(--dark-gray);
+    line-height: 1.4;
+}
+
+.terms-text a {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Success/Error Messages */
+.auth-message {
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: var(--spacing-lg);
+    font-weight: 500;
+}
+
+.auth-message.success {
+    background: var(--success-light);
+    color: var(--success-dark);
+    border: 1px solid var(--success-color);
+}
+
+.auth-message.error {
+    background: var(--danger-light);
+    color: var(--danger-dark);
+    border: 1px solid var(--danger-color);
+}
+
+.auth-message.info {
+    background: var(--info-light);
+    color: var(--info-dark);
+    border: 1px solid var(--info-color);
+}
+
+/* Loading States */
+.auth-container.loading {
+    pointer-events: none;
+}
+
+.auth-container.loading .auth-card {
+    opacity: 0.7;
+}
+
+/* Animations */
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 575.98px) {
+    .auth-container {
+        padding: var(--spacing-md);
+    }
+
+    .auth-card {
+        max-width: 100%;
+        border-radius: var(--border-radius-lg);
+    }
+
+    .auth-header {
+        padding: var(--spacing-xl) var(--spacing-lg);
+    }
+
+    .auth-header h2 {
+        font-size: var(--font-size-xl);
+    }
+
+    .auth-body {
+        padding: var(--spacing-xl);
+    }
+
+    .form-control {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+
+    .auth-btn {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+
+    .social-btn {
+        padding: var(--spacing-sm);
+        font-size: var(--font-size-sm);
+    }
+
+    .otp-container {
+        gap: var(--spacing-sm);
+    }
+
+    .otp-input {
+        width: 45px;
+        height: 45px;
+        font-size: var(--font-size-lg);
+    }
+}
+
+/* Dark Mode */
+[data-theme="dark"] .auth-card {
+    background: var(--secondary-light);
+    color: var(--white);
+}
+
+[data-theme="dark"] .form-label {
+    color: var(--white);
+}
+
+[data-theme="dark"] .form-control {
+    background: var(--secondary-light);
+    border-color: var(--medium-gray);
+    color: var(--white);
+}
+
+[data-theme="dark"] .form-control::placeholder {
+    color: var(--darker-gray);
+}
+
+[data-theme="dark"] .form-check-label {
+    color: var(--darker-gray);
+}
+
+[data-theme="dark"] .auth-links {
+    border-top-color: var(--medium-gray);
+}
+
+[data-theme="dark"] .social-login-title {
+    color: var(--darker-gray);
+}
+
+[data-theme="dark"] .social-login-title::before {
+    background: var(--medium-gray);
+}
+
+[data-theme="dark"] .social-btn {
+    background: var(--secondary-light);
+    border-color: var(--medium-gray);
+    color: var(--white);
+}
+
+[data-theme="dark"] .terms-text {
+    color: var(--darker-gray);
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .auth-card {
+        animation: none;
+    }
+
+    .shake {
+        animation: none;
+    }
+
+    .fade-in {
+        animation: none;
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    .form-control {
+        border-width: 3px;
+    }
+
+    .auth-btn {
+        border: 2px solid var(--white);
+    }
+
+    .social-btn {
+        border-width: 3px;
+    }
+}
+
+/* Focus management */
+.auth-btn:focus-visible,
+.social-btn:focus-visible,
+.form-check-input:focus-visible,
+.otp-input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}

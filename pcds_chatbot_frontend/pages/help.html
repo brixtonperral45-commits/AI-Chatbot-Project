@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help & Support - PCDS School Chatbot</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-robot me-2"></i>
+                <span class="fw-bold">PCDS</span> Chatbot
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="../pages/chat.html">
+                    <i class="fas fa-comments me-1"></i>Chat
+                </a>
+                <a class="nav-link" href="../pages/history.html">
+                    <i class="fas fa-history me-1"></i>History
+                </a>
+                <a class="nav-link" href="../pages/profile.html">
+                    <i class="fas fa-user me-1"></i>Profile
+                </a>
+                <a class="nav-link active" href="../pages/help.html">
+                    <i class="fas fa-question-circle me-1"></i>Help
+                </a>
+                <a class="nav-link" href="#" id="logout-btn">
+                    <i class="fas fa-sign-out-alt me-1"></i>Logout
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Help Center</h5>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <a href="#getting-started" class="list-group-item list-group-item-action active" data-bs-toggle="tab">
+                            <i class="fas fa-play me-2"></i>Getting Started
+                        </a>
+                        <a href="#chat-features" class="list-group-item list-group-item-action" data-bs-toggle="tab">
+                            <i class="fas fa-comments me-2"></i>Chat Features
+                        </a>
+                        <a href="#account-management" class="list-group-item list-group-item-action" data-bs-toggle="tab">
+                            <i class="fas fa-user me-2"></i>Account Management
+                        </a>
+                        <a href="#troubleshooting" class="list-group-item list-group-item-action" data-bs-toggle="tab">
+                            <i class="fas fa-tools me-2"></i>Troubleshooting
+                        </a>
+                        <a href="#faq" class="list-group-item list-group-item-action" data-bs-toggle="tab">
+                            <i class="fas fa-question-circle me-2"></i>FAQ
+                        </a>
+                        <a href="#contact" class="list-group-item list-group-item-action" data-bs-toggle="tab">
+                            <i class="fas fa-envelope me-2"></i>Contact Support
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="col-md-9">
+                <div class="tab-content">
+                    <!-- Getting Started -->
+                    <div class="tab-pane fade show active" id="getting-started">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Getting Started with PCDS Chatbot</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Welcome to PCDS Chatbot!</h6>
+                                <p>PCDS Chatbot is your intelligent assistant for all things related to PCDS School. Whether you need information about admissions, academics, events, or general inquiries, our chatbot is here to help.</p>
+
+                                <h6 class="mt-4">Quick Start Guide:</h6>
+                                <ol>
+                                    <li><strong>Create an Account:</strong> Sign up for a free account to access personalized features and save your chat history.</li>
+                                    <li><strong>Start Chatting:</strong> Click on the "Chat" button in the navigation to begin a conversation.</li>
+                                    <li><strong>Ask Questions:</strong> Type your questions in natural language. The chatbot understands various ways to ask the same question.</li>
+                                    <li><strong>Use Voice Input:</strong> Click the microphone icon to speak your questions instead of typing.</li>
+                                    <li><strong>Upload Files:</strong> Share documents, images, or other files for more detailed assistance.</li>
+                                    <li><strong>View History:</strong> Access your previous conversations in the History section.</li>
+                                </ol>
+
+                                <div class="alert alert-info">
+                                    <i class="fas fa-lightbulb me-2"></i>
+                                    <strong>Tip:</strong> The chatbot learns from your interactions to provide better responses over time.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Chat Features -->
+                    <div class="tab-pane fade" id="chat-features">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Chat Features & Capabilities</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Core Features:</h6>
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="feature-item mb-3">
+                                            <i class="fas fa-brain text-primary me-2"></i>
+                                            <strong>AI-Powered Responses:</strong> Advanced AI technology provides accurate and helpful answers.
+                                        </div>
+                                        <div class="feature-item mb-3">
+                                            <i class="fas fa-microphone text-primary me-2"></i>
+                                            <strong>Voice Input:</strong> Speak your questions using voice recognition technology.
+                                        </div>
+                                        <div class="feature-item mb-3">
+                                            <i class="fas fa-file-upload text-primary me-2"></i>
+                                            <strong>File Upload:</strong> Share documents, images, and files for context.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="feature-item mb-3">
+                                            <i class="fas fa-history text-primary me-2"></i>
+                                            <strong>Chat History:</strong> Access and search through previous conversations.
+                                        </div>
+                                        <div class="feature-item mb-3">
+                                            <i class="fas fa-language text-primary me-2"></i>
+                                            <strong>Multi-language Support:</strong> Communicate in multiple languages.
+                                        </div>
+                                        <div class="feature-item mb-3">
+                                            <i class="fas fa-star text-primary me-2"></i>
+                                            <strong>Feedback System:</strong> Rate responses and provide feedback for improvement.
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h6 class="mt-4">How to Use Chat Effectively:</h6>
+                                <ul>
+                                    <li>Be specific in your questions for more accurate responses</li>
+                                    <li>Use natural language - no need for special commands</li>
+                                    <li>Provide context when asking follow-up questions</li>
+                                    <li>Rate responses to help improve the system</li>
+                                    <li>Use the typing indicator to know when the bot is responding</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Management -->
+                    <div class="tab-pane fade" id="account-management">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Account Management</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Managing Your Account:</h6>
+
+                                <h6 class="mt-3">Profile Settings:</h6>
+                                <ul>
+                                    <li>Update your personal information in the Profile section</li>
+                                    <li>Change your password regularly for security</li>
+                                    <li>Customize your preferences and settings</li>
+                                </ul>
+
+                                <h6 class="mt-3">Privacy & Security:</h6>
+                                <ul>
+                                    <li>Enable two-factor authentication for enhanced security</li>
+                                    <li>Control data collection preferences</li>
+                                    <li>Manage session timeout settings</li>
+                                    <li>Export or delete your data as needed</li>
+                                </ul>
+
+                                <h6 class="mt-3">Data Management:</h6>
+                                <ul>
+                                    <li>View and manage your chat history</li>
+                                    <li>Export your data for backup purposes</li>
+                                    <li>Delete old conversations to free up space</li>
+                                    <li>Control data retention preferences</li>
+                                </ul>
+
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Important:</strong> Account deletion is permanent and cannot be undone. Make sure to export your data before deleting your account.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Troubleshooting -->
+                    <div class="tab-pane fade" id="troubleshooting">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Troubleshooting Common Issues</h5>
+                            </div>
+                            <div class="card-body">
+                                <h6>Chat Issues:</h6>
+                                <div class="accordion" id="troubleshootingAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#chat-not-responding">
+                                                Chatbot not responding to messages
+                                            </button>
+                                        </h2>
+                                        <div id="chat-not-responding" class="accordion-collapse collapse show" data-bs-parent="#troubleshootingAccordion">
+                                            <div class="accordion-body">
+                                                <ul>
+                                                    <li>Check your internet connection</li>
+                                                    <li>Refresh the page and try again</li>
+                                                    <li>Clear your browser cache and cookies</li>
+                                                    <li>Try using a different browser</li>
+                                                    <li>Contact support if the issue persists</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#voice-not-working">
+                                                Voice input not working
+                                            </button>
+                                        </h2>
+                                        <div id="voice-not-working" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                            <div class="accordion-body">
+                                                <ul>
+                                                    <li>Ensure your browser supports voice input (Chrome, Edge, Safari)</li>
+                                                    <li>Check microphone permissions in browser settings</li>
+                                                    <li>Allow microphone access when prompted</li>
+                                                    <li>Test your microphone with other applications</li>
+                                                    <li>Try refreshing the page</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#file-upload-failed">
+                                                File upload failed
+                                            </button>
+                                        </h2>
+                                        <div id="file-upload-failed" class="accordion-collapse collapse" data-bs-parent="#troubleshootingAccordion">
+                                            <div class="accordion-body">
+                                                <ul>
+                                                    <li>Check file size (maximum 10MB)</li>
+                                                    <li>Ensure supported file format (PDF, DOC, DOCX, JPG, PNG, etc.)</li>
+                                                    <li>Check your internet connection</li>
+                                                    <li>Try uploading a smaller file</li>
+                                                    <li>Clear browser cache and try again</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h6 class="mt-4">Login Issues:</h6>
+                                <ul>
+                                    <li><strong>Forgot Password:</strong> Use the "Forgot Password" link on the login page</li>
+                                    <li><strong>Account Locked:</strong> Contact support if your account is locked after multiple failed attempts</li>
+                                    <li><strong>Browser Issues:</strong> Try clearing cache, using incognito mode, or a different browser</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="tab-pane fade" id="faq">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Frequently Asked Questions</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="accordion" id="faqAccordion">
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                                What is PCDS Chatbot?
+                                            </button>
+                                        </h2>
+                                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                PCDS Chatbot is an AI-powered virtual assistant designed to help students, parents, and staff with information about PCDS School. It can answer questions about admissions, academics, events, policies, and more.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                                Is PCDS Chatbot free to use?
+                                            </button>
+                                        </h2>
+                                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                Yes, basic usage of PCDS Chatbot is completely free. Some advanced features may require a premium account in the future.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                                How accurate is the information provided?
+                                            </button>
+                                        </h2>
+                                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                PCDS Chatbot provides information based on official school data and documentation. However, for critical decisions, we recommend verifying information with official school channels.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                                Can I use PCDS Chatbot on mobile devices?
+                                            </button>
+                                        </h2>
+                                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                Yes, PCDS Chatbot is fully responsive and works on all devices including smartphones, tablets, and desktop computers.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="accordion-item">
+                                        <h2 class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                                                How is my data protected?
+                                            </button>
+                                        </h2>
+                                        <div id="accordion-collapse" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                            <div class="accordion-body">
+                                                We take data privacy seriously. All conversations are encrypted, and we follow strict privacy policies. You can control your data preferences in the settings.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Support -->
+                    <div class="tab-pane fade" id="contact">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5>Contact Support</h5>
+                            </div>
+                            <div class="card-body">
+                                <p>Need help? Our support team is here to assist you. Choose the best way to reach us:</p>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="contact-method mb-4">
+                                            <i class="fas fa-envelope text-primary fa-2x mb-2"></i>
+                                            <h6>Email Support</h6>
+                                            <p>Get help via email. We typically respond within 24 hours.</p>
+                                            <a href="mailto:support@pcds.edu.ph" class="btn btn-outline-primary">Email Us</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <div class="contact-method mb-4">
+                                            <i class="fas fa-phone text-primary fa-2x mb-2"></i>
+                                            <h6>Phone Support</h6>
+                                            <p>Speak directly with our support team.</p>
+                                            <a href="tel:+63-2-123-4567" class="btn btn-outline-primary">Call Us</a>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <hr>
+
+                                <h6>Before Contacting Support:</h6>
+                                <ul>
+                                    <li>Check our FAQ section for quick answers</li>
+                                    <li>Try the troubleshooting steps in this help center</li>
+                                    <li>Include relevant details like error messages, browser type, and steps to reproduce issues</li>
+                                    <li>Have your account email ready for verification</li>
+                                </ul>
+
+                                <div class="alert alert-info">
+                                    <i class="fas fa-clock me-2"></i>
+                                    <strong>Support Hours:</strong> Monday to Friday, 8:00 AM - 5:00 PM (Philippine Time)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+
+    <script>
+        // Help center functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab switching
+            const tabLinks = document.querySelectorAll('.list-group-item[data-bs-toggle="tab"]');
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href');
+
+                    // Remove active class from all tabs
+                    tabLinks.forEach(l => l.classList.remove('active'));
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+
+                    // Hide all tab panes
+                    document.querySelectorAll('.tab-pane').forEach(pane => {
+                        pane.classList.remove('show', 'active');
+                    });
+                    // Show target tab pane
+                    document.querySelector(target).classList.add('show', 'active');
+                });
+            });
+
+            // Logout
+            const logoutBtn = Utils.$('#logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (window.auth && window.auth.logout) {
+                        window.auth.logout();
+                    } else {
+                        Utils.showToast('Logged out successfully!', 'success');
+                        setTimeout(() => {
+                            window.location.href = '../index.html';
+                        }, 1000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

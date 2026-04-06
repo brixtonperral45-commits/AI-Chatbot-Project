@@ -1,0 +1,27 @@
+[Unit]
+Description=PCDS Chatbot Celery Beat
+After=network.target redis.service postgresql.service
+Requires=redis.service postgresql.service
+
+[Service]
+Type=exec
+User=pcds
+Group=pcds
+WorkingDirectory=/var/www/pcds
+Environment="PATH=/var/www/pcds/.venv/bin"
+Environment="DJANGO_SETTINGS_MODULE=chatbot.settings.production"
+EnvironmentFile=-/var/www/pcds/.env
+ExecStart=/var/www/pcds/.venv/bin/celery -A chatbot beat \
+    --loglevel=info \
+    --scheduler django_celery_beat.schedulers:DatabaseScheduler \
+    --logfile=/var/log/pcds/celery_beat.log \
+    --pidfile=/run/celery/pcds_beat.pid
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=10
+PrivateTmp=true
+RestartSec=5
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

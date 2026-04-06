@@ -1,0 +1,29 @@
+PCDS Chatbot v1.0.0
+Release Date: March 18, 2026
+Build: 20240318.001
+
+Features:
+- AI-powered chatbot with Ollama integration
+- Real-time chat with WebSocket support
+- Comprehensive FAQ management system
+- User authentication and profiles
+- Chat analytics and feedback system
+- REST API endpoints
+- Responsive Bootstrap 5 UI
+- Docker containerization
+- Prometheus monitoring
+- Grafana dashboards
+- Automated testing and CI/CD
+- Production-ready deployment scripts
+
+Components:
+- Django 4.2.7
+- Python 3.10+
+- Ollama AI models
+- Redis caching
+- PostgreSQL database
+- Nginx web server
+- Gunicorn WSGI server
+- Celery task queue
+
+For more information, visit: https://github.com/your-org/pcds-chatbot

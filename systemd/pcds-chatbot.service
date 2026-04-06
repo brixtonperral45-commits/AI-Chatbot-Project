@@ -1,0 +1,32 @@
+[Unit]
+Description=PCDS Chatbot Django Application
+After=network.target
+Requires=redis.service postgresql.service
+
+[Service]
+Type=exec
+User=pcds
+Group=pcds
+WorkingDirectory=/var/www/pcds
+Environment="PATH=/var/www/pcds/.venv/bin"
+Environment="DJANGO_SETTINGS_MODULE=chatbot.settings.production"
+EnvironmentFile=-/var/www/pcds/.env
+ExecStart=/var/www/pcds/.venv/bin/gunicorn chatbot.wsgi:application \
+    --name pcds-chatbot \
+    --workers 3 \
+    --bind unix:/run/gunicorn.sock \
+    --log-level info \
+    --log-file /var/log/pcds/gunicorn.log \
+    --access-logfile /var/log/pcds/gunicorn_access.log \
+    --timeout 120 \
+    --max-requests 1000 \
+    --max-requests-jitter 50
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+RestartSec=5
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

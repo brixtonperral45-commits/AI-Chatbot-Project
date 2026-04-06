@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ faq.question }} - PCDS Chatbot{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <a href="{% url 'faq:faq_list' %}" class="btn btn-outline-secondary mb-3">
+                <i class="fas fa-arrow-left"></i> Back to FAQs
+            </a>
+
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <div class="mb-3">
+                        <span class="badge bg-{{ faq.difficulty_level|lower }}">{{ faq.get_difficulty_level_display }}</span>
+                        <span class="badge bg-secondary">{{ faq.category.name }}</span>
+                    </div>
+
+                    <h2 class="card-title mb-4">{{ faq.question }}</h2>
+
+                    <div class="card-text">
+                        {{ faq.answer }}
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="row">
+                        <div class="col-md-4">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-eye"></i> {{ faq.views_count }} views
+                            </small>
+                        </div>
+                        <div class="col-md-4">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-thumbs-up"></i> {{ faq.helpful_count }} found helpful
+                            </small>
+                        </div>
+                        <div class="col-md-4">
+                            <small class="text-muted d-block">
+                                <i class="fas fa-calendar"></i> {{ faq.created_at|date:"M d, Y" }}
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <p class="text-muted">Was this helpful?</p>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-success" onclick="markFeedback(true)">
+                                <i class="fas fa-thumbs-up"></i> Yes
+                            </button>
+                            <button type="button" class="btn btn-outline-danger" onclick="markFeedback(false)">
+                                <i class="fas fa-thumbs-down"></i> No
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% if related_faqs %}
+            <div class="mt-5">
+                <h4>Related FAQs</h4>
+                <div class="row">
+                    {% for related in related_faqs %}
+                    <div class="col-md-6 mb-3">
+                        <a href="{% url 'faq:faq_detail' related.id %}" class="text-decoration-none">
+                            <div class="card h-100 shadow-sm">
+                                <div class="card-body">
+                                    <h6 class="card-title">{{ related.question|truncatechars:50 }}</h6>
+                                    <p class="card-text text-muted small">{{ related.answer|truncatechars:100 }}</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Sidebar - Categories -->
+            <div class="card shadow-sm mb-3">
+                <div class="card-header bg-light">
+                    <h6 class="mb-0">Categories</h6>
+                </div>
+                <div class="list-group list-group-flush">
+                    <a href="{% url 'faq:faq_list' %}" class="list-group-item list-group-item-action">
+                        All FAQs
+                    </a>
+                    {% for category in categories %}
+                    <a href="?category={{ category.slug }}" class="list-group-item list-group-item-action {% if faq.category.id == category.id %}active{% endif %}">
+                        {{ category.name }}
+                        <span class="badge bg-primary float-end">{{ category.faqs.count }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function markFeedback(isHelpful) {
+    const message = isHelpful ? 'Thank you for your feedback!' : 'We\'ll try to improve this answer.';
+    alert(message);
+}
+</script>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categories - PCDS Chatbot{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>FAQ Categories</h2>
+        </div>
+        <div class="col-auto">
+            <a href="{% url 'faq:category_create' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> New Category
+            </a>
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="alert-messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row">
+        {% for category in categories %}
+        <div class="col-md-6 col-lg-4 mb-4">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <div class="mb-3">
+                        {% if category.icon %}
+                        <i class="fas {{ category.icon }} fa-2x text-primary"></i>
+                        {% else %}
+                        <i class="fas fa-folder fa-2x text-primary"></i>
+                        {% endif %}
+                    </div>
+
+                    <h5 class="card-title">{{ category.name }}</h5>
+                    <p class="card-text text-muted">{{ category.description|truncatechars:80 }}</p>
+
+                    <div class="mb-3">
+                        <span class="badge bg-info">{{ category.faqs.count }} FAQs</span>
+                        {% if category.is_active %}
+                        <span class="badge bg-success">Active</span>
+                        {% else %}
+                        <span class="badge bg-secondary">Inactive</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="card-footer bg-light">
+                    <a href="{% url 'faq:category_edit' category.id %}" class="btn btn-sm btn-warning">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <a href="{% url 'faq:category_delete' category.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this category?')">
+                        <i class="fas fa-trash"></i> Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                <p class="mb-0">No categories yet. <a href="{% url 'faq:category_create' %}">Create one</a></p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.15) !important;
+    }
+</style>
+{% endblock %}

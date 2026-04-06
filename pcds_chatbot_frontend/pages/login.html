@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PCDS School Chatbot</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/auth.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+                <i class="fas fa-robot me-2"></i>
+                <span class="fw-bold">PCDS</span> Chatbot
+            </a>
+
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="../index.html">
+                    <i class="fas fa-home me-1"></i>Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <!-- Auth Header -->
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your PCDS Chatbot account</p>
+            </div>
+
+            <!-- Auth Body -->
+            <div class="auth-body">
+                <!-- Login Form -->
+                <form id="login-form" style="display: block;">
+                    <div class="form-group">
+                        <label for="login-email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="login-email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="login-password" placeholder="Enter your password" required>
+                            <button class="btn btn-outline-secondary password-toggle" type="button">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="remember-me">
+                        <label class="form-check-label" for="remember-me">
+                            Remember me
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                    </button>
+                </form>
+
+                <!-- Register Form (Hidden by default) -->
+                <form id="register-form" style="display: none;">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="register-firstname" class="form-label">First Name</label>
+                                <input type="text" class="form-control" id="register-firstname" placeholder="First name" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="register-lastname" class="form-label">Last Name</label>
+                                <input type="text" class="form-control" id="register-lastname" placeholder="Last name" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="register-email" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-password" class="form-label">Password</label>
+                        <div class="input-group">
+                            <input type="password" class="form-control" id="register-password" placeholder="Create a password" required>
+                            <button class="btn btn-outline-secondary password-toggle" type="button">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength mt-1">
+                            <div class="password-strength-bar">
+                                <div class="password-strength-fill"></div>
+                            </div>
+                            <small class="password-strength-text"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="register-confirm-password" class="form-label">Confirm Password</label>
+                        <input type="password" class="form-control" id="register-confirm-password" placeholder="Confirm your password" required>
+                    </div>
+
+                    <div class="terms-checkbox">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="agree-terms" required>
+                            <label class="form-check-label" for="agree-terms">
+                                I agree to the <a href="#" target="_blank">Terms and Conditions</a> and <a href="#" target="_blank">Privacy Policy</a>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-btn">
+                        <i class="fas fa-user-plus me-2"></i>Create Account
+                    </button>
+                </form>
+
+                <!-- Social Login -->
+                <div class="social-login">
+                    <div class="social-login-title">
+                        <span>or continue with</span>
+                    </div>
+
+                    <button class="social-btn google">
+                        <i class="fab fa-google me-2"></i>Google
+                    </button>
+
+                    <button class="social-btn facebook">
+                        <i class="fab fa-facebook-f me-2"></i>Facebook
+                    </button>
+
+                    <button class="social-btn microsoft">
+                        <i class="fab fa-microsoft me-2"></i>Microsoft
+                    </button>
+                </div>
+
+                <!-- Auth Links -->
+                <div class="auth-links">
+                    <a href="#" id="forgot-password-link">Forgot Password?</a>
+                    <span class="divider">|</span>
+                    <a href="#" id="show-register">Create Account</a>
+                    <span class="divider">|</span>
+                    <a href="#" id="show-login" style="display: none;">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="../js/utils.js"></script>
+    <script src="../js/auth.js"></script>
+
+    <script>
+        // Form toggling
+        document.addEventListener('DOMContentLoaded', function() {
+            const showRegisterLink = Utils.$('#show-register');
+            const showLoginLink = Utils.$('#show-login');
+            const loginForm = Utils.$('#login-form');
+            const registerForm = Utils.$('#register-form');
+
+            if (showRegisterLink) {
+                showRegisterLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    loginForm.style.display = 'none';
+                    registerForm.style.display = 'block';
+                    showRegisterLink.style.display = 'none';
+                    showLoginLink.style.display = 'inline';
+                });
+            }
+
+            if (showLoginLink) {
+                showLoginLink.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    registerForm.style.display = 'none';
+                    loginForm.style.display = 'block';
+                    showLoginLink.style.display = 'none';
+                    showRegisterLink.style.display = 'inline';
+                });
+            }
+
+            // Password strength for register form
+            const registerPassword = Utils.$('#register-password');
+            if (registerPassword) {
+                registerPassword.addEventListener('input', function() {
+                    if (window.auth && window.auth.updatePasswordStrength) {
+                        window.auth.updatePasswordStrength(this.value);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}FAQ Management - PCDS Chatbot{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h2>FAQ Management</h2>
+        </div>
+        <div class="col-auto">
+            <a href="{% url 'faq:faq_create' %}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Create FAQ
+            </a>
+        </div>
+    </div>
+
+    {% if messages %}
+    <div class="alert-messages">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Question</th>
+                        <th>Category</th>
+                        <th>Difficulty</th>
+                        <th>Views</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for faq in faqs %}
+                    <tr>
+                        <td>
+                            <strong>{{ faq.question|truncatechars:40 }}</strong>
+                            {% if faq.is_featured %}<i class="fas fa-star text-warning ms-2" title="Featured"></i>{% endif %}
+                        </td>
+                        <td>
+                            <span class="badge bg-info">{{ faq.category.name }}</span>
+                        </td>
+                        <td>
+                            <span class="badge bg-{{ faq.difficulty_level|lower }}">
+                                {{ faq.get_difficulty_level_display }}
+                            </span>
+                        </td>
+                        <td>{{ faq.views_count }}</td>
+                        <td>
+                            {% if faq.is_active %}
+                            <span class="badge bg-success">Active</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'faq:faq_edit' faq.id %}" class="btn btn-sm btn-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="{% url 'faq:faq_detail' faq.id %}" class="btn btn-sm btn-info">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <a href="{% url 'faq:faq_delete' faq.id %}" class="btn btn-sm btn-danger" onclick="return confirm('Delete this FAQ?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            No FAQs found. <a href="{% url 'faq:faq_create' %}">Create one</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: none;
+        border-radius: 1rem;
+    }
+</style>
+{% endblock %}
