@@ -3,6 +3,7 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.contrib import messages
 from django.views.decorators.http import require_http_methods
 from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
 import json
 
 from .ollama_client import OllamaClient, DocumentRetriever
@@ -31,6 +32,7 @@ def ai_status(request):
     return render(request, 'ai_module/ai_status.html', context)
 
 
+@csrf_exempt
 @require_http_methods(["POST"])
 def ai_chat_api(request):
     """API endpoint for direct AI chat (fallback for chat system)"""
@@ -45,8 +47,8 @@ def ai_chat_api(request):
         retriever = DocumentRetriever()
         context = retriever.retrieve_relevant_context(message)
 
-        # Generate response
-        client = OllamaClient()
+        # Generate response with RAG enabled
+        client = OllamaClient(use_rag=True)
         response = client.generate_response(message, context)
 
         if response['success']:
@@ -80,7 +82,7 @@ def ai_test(request):
         retriever = DocumentRetriever()
         context = retriever.retrieve_relevant_context(test_message)
 
-        client = OllamaClient()
+        client = OllamaClient(use_rag=True)
         response = client.generate_response(test_message, context)
 
         context_data = {
@@ -119,7 +121,7 @@ def ai_test_api(request):
             retriever = DocumentRetriever()
             context = retriever.retrieve_relevant_context(message)
 
-        client = OllamaClient()
+        client = OllamaClient(use_rag=True)
         response = client.generate_response(message, context)
 
         return JsonResponse({

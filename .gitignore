@@ -149,6 +149,7 @@ staticfiles/
 media/
 logs/
 backups/
+chroma_db/
 test_results/
 coverage_reports/
 

@@ -211,7 +211,7 @@ function sendMessageAjax(message) {
     
     if (!isAuth) {
         console.log('User not authenticated, showing login message');
-        addMessageToUI('Please log in to use the chatbot.', 'bot');
+        addMessageToUI('Please log in to use the chatbot.', 'bot', true);
         return;
     }
 
@@ -230,8 +230,7 @@ function sendMessageAjax(message) {
         },
         body: JSON.stringify({
             'message': message,
-            'session_id': currentSessionId,
-            'model': document.getElementById('model-select')?.value || 'deepseek-r1:8b'
+            'session_id': currentSessionId
         }),
         signal: controller.signal
         // No timeout - let the backend handle it
@@ -259,13 +258,13 @@ function sendMessageAjax(message) {
         hideTypingIndicator();
         if (data.success) {
             currentSessionId = data.session_id;
-            addMessageToUI(data.response, 'bot');
+            addMessageToUI(data.response, 'bot', true);
         } else if (data.error) {
             console.error('Server error:', data.error);
-            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot');
+            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
         } else {
             console.error('Unexpected response:', data);
-            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot');
+            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
         }
     })
     .catch(error => {
@@ -280,10 +279,10 @@ function sendMessageAjax(message) {
         
         if (error.message === 'AUTH_REQUIRED') {
             console.log('Authentication required - session expired');
-            addMessageToUI('Your session has expired. Please log in again to continue chatting.', 'bot');
+            addMessageToUI('Your session has expired. Please log in again to continue chatting.', 'bot', true);
         } else {
             console.log('Other error:', error.message);
-            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot');
+            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
         }
     });
 }
@@ -295,30 +294,63 @@ function receiveMessage(data) {
     hideTypingIndicator();
 
     if (data.type === 'bot_response') {
-        addMessageToUI(data.message, 'bot');
+        addMessageToUI(data.message, 'bot', true);
         currentSessionId = data.session_id;
     } else if (data.type === 'error') {
-        addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot');
+        addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
     }
 }
 
 /**
  * Add message to UI
  */
-function addMessageToUI(message, sender) {
+function addMessageToUI(message, sender, useTypingAnimation = false) {
+    console.log('addMessageToUI called:', { message: message.substring(0, 50) + '...', sender, useTypingAnimation });
     const chatMessages = document.getElementById('chat-messages');
     const messageDiv = document.createElement('div');
     messageDiv.className = `message ${sender} fade-in`;
 
     const messageContent = document.createElement('div');
     messageContent.className = 'message-content';
-    messageContent.textContent = message;
 
+    // Always append the element to DOM first
     messageDiv.appendChild(messageContent);
     chatMessages.appendChild(messageDiv);
-
-    // Scroll to bottom
     chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    if (sender === 'bot' && useTypingAnimation) {
+        console.log('Using typing animation for bot message');
+        // Use typing animation for bot messages
+        typeText(messageContent, message);
+    } else {
+        console.log('Using instant display');
+        // Regular instant display
+        messageContent.textContent = message;
+    }
+}
+
+/**
+ * Typing animation function
+ */
+function typeText(element, text) {
+    console.log('Starting typing animation for text:', text.substring(0, 50) + '...');
+    let index = 0;
+    element.textContent = '';
+    element.classList.add('typing');
+
+    const typeInterval = setInterval(() => {
+        if (index < text.length) {
+            element.textContent += text.charAt(index);
+            index++;
+            // Auto-scroll during typing
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        } else {
+            clearInterval(typeInterval);
+            element.classList.remove('typing');
+            console.log('Typing animation completed');
+        }
+    }, 80); // Slower typing speed for better visibility
 }
 
 /**

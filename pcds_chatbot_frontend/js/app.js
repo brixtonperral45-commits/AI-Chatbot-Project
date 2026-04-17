@@ -167,7 +167,6 @@ class PCDSChatbot {
     async sendMessage(messageText = null) {
         const input = Utils.$('#chat-input');
         const text = messageText || input.value.trim();
-        const selectedModel = Utils.$('#model-select')?.value || 'deepseek-r1:8b';
 
         if (!text) return;
 
@@ -182,8 +181,7 @@ class PCDSChatbot {
             id: Utils.generateId(),
             type: 'user',
             content: text,
-            timestamp: Utils.getCurrentTimestamp(),
-            model: selectedModel
+            timestamp: Utils.getCurrentTimestamp()
         };
 
         this.addMessage(userMessage);
@@ -191,8 +189,8 @@ class PCDSChatbot {
         // Show typing indicator
         this.showTypingIndicator();
 
-        // Process message with selected model
-        await this.processMessage(text, selectedModel);
+        // Process message
+        await this.processMessage(text);
 
         // Hide typing indicator
         this.hideTypingIndicator();
@@ -202,7 +200,7 @@ class PCDSChatbot {
         this.scrollToBottom();
     }
 
-    async processMessage(message, model = 'deepseek-r1:8b') {
+    async processMessage(message) {
         try {
             // Check if it's a FAQ
             const faqResponse = this.checkFAQ(message);
@@ -211,25 +209,22 @@ class PCDSChatbot {
                     id: Utils.generateId(),
                     type: 'bot',
                     content: faqResponse,
-                    timestamp: Utils.getCurrentTimestamp(),
-                    model: model
+                    timestamp: Utils.getCurrentTimestamp()
                 });
                 return;
             }
 
-            // Simulate AI processing delay (different for each model)
-            const delay = model === 'llama3:8b' ? 2000 : 6000; // Shorter delay for llama3
-            await new Promise(resolve => setTimeout(resolve, delay + Math.random() * 1000));
+            // Simulate AI processing delay
+            await new Promise(resolve => setTimeout(resolve, 2000 + Math.random() * 1000));
 
-            // Get AI response with selected model
-            const aiResponse = await this.getAIResponse(message, model);
+            // Get AI response
+            const aiResponse = await this.getAIResponse(message);
 
             this.addMessage({
                 id: Utils.generateId(),
                 type: 'bot',
                 content: aiResponse,
-                timestamp: Utils.getCurrentTimestamp(),
-                model: model
+                timestamp: Utils.getCurrentTimestamp()
             });
 
         } catch (error) {
@@ -238,8 +233,7 @@ class PCDSChatbot {
                 id: Utils.generateId(),
                 type: 'bot',
                 content: "I'm sorry, I encountered an error. Please try again.",
-                timestamp: Utils.getCurrentTimestamp(),
-                model: model
+                timestamp: Utils.getCurrentTimestamp()
             });
         }
     }
@@ -279,9 +273,9 @@ class PCDSChatbot {
         return intersection.size / union.size;
     }
 
-    async getAIResponse(message, model = 'deepseek-r1:8b') {
+    async getAIResponse(message) {
         try {
-            // For now, still use mock responses but show which model is being used
+            // Use mock responses
             const responses = {
                 admission: "For freshman applicants, you need to submit: Form 138, PSA Birth Certificate, 2x2 ID pictures, NCAE result, and Certificate of Good Moral Character. The deadline for submission is usually 2 weeks before the entrance exam.",
                 enrollment: "The enrollment period for the next semester is from May 15 to June 15, 2024. Make sure to complete all requirements before the deadline to avoid penalties.",
@@ -296,16 +290,16 @@ class PCDSChatbot {
 
             for (const [key, response] of Object.entries(responses)) {
                 if (lowerMessage.includes(key)) {
-                    return `[${model}] ${response}`;
+                    return response;
                 }
             }
 
-            // Default response with model indicator
-            return `[${model}] Thank you for your question. I'm here to help with information about PCDS admissions, enrollment, schedules, and other school-related inquiries. Could you please provide more details about what you're looking for?`;
+            // Default response
+            return "Thank you for your question. I'm here to help with information about PCDS admissions, enrollment, schedules, and other school-related inquiries. Could you please provide more details about what you're looking for?";
 
         } catch (error) {
             console.error('Error getting AI response:', error);
-            return `[${model}] I'm sorry, I encountered an error while processing your request. Please try again.`;
+            return "I'm sorry, I encountered an error while processing your request. Please try again.";
         }
     }
 
@@ -322,10 +316,35 @@ class PCDSChatbot {
         const messageElement = this.createMessageElement(message);
         messagesContainer.appendChild(messageElement);
 
-        // Animate message
-        setTimeout(() => {
-            messageElement.classList.add('show');
-        }, 10);
+        // Use typing animation for bot messages
+        if (message.type === 'bot') {
+            this.typeText(messageElement.querySelector('.message-text'), message.content);
+        } else {
+            // Animate message for user messages
+            setTimeout(() => {
+                messageElement.classList.add('show');
+            }, 10);
+        }
+    }
+
+    typeText(element, text) {
+        let index = 0;
+        element.innerHTML = '';
+        element.classList.add('typing');
+
+        const typeInterval = setInterval(() => {
+            if (index < text.length) {
+                element.innerHTML += text.charAt(index);
+                index++;
+                // Auto-scroll during typing
+                const messagesContainer = Utils.$('#chat-messages');
+                messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            } else {
+                clearInterval(typeInterval);
+                element.classList.remove('typing');
+                element.closest('.message').classList.add('show');
+            }
+        }, 80); // Slower typing speed for better visibility
     }
 
     createMessageElement(message) {

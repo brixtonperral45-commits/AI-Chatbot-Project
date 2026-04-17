@@ -8,8 +8,8 @@ from django.views.decorators.http import require_http_methods
 from django.contrib import messages
 from django.core.paginator import Paginator
 from django.db.models import Q, Count
+from django.conf import settings
 from django.utils import timezone
-from datetime import timedelta
 
 from .models import ChatSession, Message, Feedback, ConversationRating
 from faq.utils import find_faq_match, get_suggested_faqs
@@ -24,11 +24,18 @@ def chat_home(request):
     import uuid
     # Get or create active session
     if request.user.is_authenticated:
-        session, created = ChatSession.objects.get_or_create(
-            user=request.user,
-            status='active',
-            defaults={'session_id': f'session_{uuid.uuid4().hex[:12]}'}
-        )
+        active_sessions = ChatSession.objects.filter(user=request.user, status='active').order_by('-last_activity')
+        session = active_sessions.first()
+        if not session:
+            session = ChatSession.objects.create(
+                user=request.user,
+                status='active',
+                session_id=f'session_{uuid.uuid4().hex[:12]}'
+            )
+        elif active_sessions.count() > 1:
+            # Keep the most recent active session and end duplicates
+            for duplicate_session in active_sessions[1:]:
+                duplicate_session.end_session()
     else:
         # For demo purposes, create a temporary session without user
         session = ChatSession.objects.filter(status='active').first()
@@ -123,7 +130,7 @@ def send_message(request):
         data = json.loads(request.body)
         user_message = data.get('message', '').strip()
         session_id = data.get('session_id')
-        model_name = data.get('model', 'deepseek-r1:8b')  # Default to deepseek, allow override
+        model_name = data.get('model', settings.OLLAMA_MODEL)  # Use settings default
 
         logger.info(f"Message: '{user_message}', Session ID: {session_id}, Model: {model_name}")
 
@@ -140,11 +147,17 @@ def send_message(request):
         else:
             import uuid
             if request.user.is_authenticated:
-                session, _ = ChatSession.objects.get_or_create(
-                    user=request.user,
-                    status='active',
-                    defaults={'session_id': f'session_{uuid.uuid4().hex[:12]}'}
-                )
+                active_sessions = ChatSession.objects.filter(user=request.user, status='active').order_by('-last_activity')
+                session = active_sessions.first()
+                if not session:
+                    session = ChatSession.objects.create(
+                        user=request.user,
+                        status='active',
+                        session_id=f'session_{uuid.uuid4().hex[:12]}'
+                    )
+                elif active_sessions.count() > 1:
+                    for duplicate_session in active_sessions[1:]:
+                        duplicate_session.end_session()
             else:
                 # For demo, allow anonymous sessions
                 session = ChatSession.objects.filter(status='active').first()
@@ -166,63 +179,133 @@ def send_message(request):
         )
         session.add_message()  # Increment message count for user message
 
-        # Try FAQ matching first
-        faq_match = find_faq_match(user_message)
-        logger.info(f"FAQ match result: {faq_match}")
-
         response_text = ""
         from_faq = False
         confidence = 0.0
 
-        if faq_match and faq_match['matched']:  # Check for 'matched' key
-            response_text = faq_match['answer']
-            from_faq = True
-            confidence = faq_match['score']  # Use 'score' instead of 'confidence'
-            logger.info(f"Using FAQ response: {response_text[:100]}...")
-        elif 'courses' in user_message.lower() or 'programs' in user_message.lower():
-            response_text = "PCDS offers these undergraduate programs: BSIT, BSN, BSRT, BS Criminology, BSHM, and DHRT."
-            from_faq = True
-            confidence = 1.0
-            logger.info("Using hardcoded courses answer for program query")
+        # Prefer RAG-based AI first, then fall back to FAQ only if necessary
+        try:
+            retriever = DocumentRetriever()
+            context = retriever.retrieve_relevant_context(user_message)
+            logger.info(f"Retrieved context length: {len(context)}")
 
-            # Update FAQ statistics if faq_id exists
-            if faq_match.get('faq_id'):
-                try:
-                    from faq.models import FAQ
-                    faq = FAQ.objects.get(id=faq_match['faq_id'])
-                    faq.increment_views()
-                except FAQ.DoesNotExist:
-                    pass
-        else:
-            logger.info("No FAQ match, trying AI response")
-            # Try AI for response if FAQ doesn't match
-            try:
-                # Get relevant context from documents
-                retriever = DocumentRetriever()
-                context = retriever.retrieve_relevant_context(user_message)
-                logger.info(f"Retrieved context length: {len(context)}")
+            client = OllamaClient(model=model_name, use_rag=True)
+            logger.info("Attempting to generate AI response with RAG")
+            ai_response = client.generate_response(user_message, context)
+            logger.info(f"AI response success: {ai_response.get('success', False)}, fallback_mode: {ai_response.get('fallback_mode', False)}")
 
-                client = OllamaClient(model=model_name)
-                
-                # Check if Ollama is available
-                if not client.check_connection():
-                    response_text = "Thank you for your question. Our AI service is currently unavailable, but your question has been logged. Please check our FAQ or contact support for immediate assistance."
-                    logger.warning("Ollama connection failed")
-                else:
-                    logger.info("Ollama connected, generating response")
-                    ai_response = client.generate_response(user_message, context)
-                    logger.info(f"AI response success: {ai_response.get('success', False)}")
+            if ai_response.get('success'):
+                response_text = ai_response.get('response', '')
+                from_faq = False
+                confidence = None
+                if ai_response.get('fallback_mode', False):
+                    logger.warning("Using AI fallback response from RAG path")
+                logger.info(f"Using AI response: {response_text[:100]}...")
 
-                    if ai_response['success']:
-                        response_text = ai_response['response']
-                        logger.info(f"AI response: {response_text[:100]}...")
+                if not response_text:
+                    logger.warning("AI returned empty response, using FAQ fallback")
+                    faq_match = find_faq_match(user_message)
+                    logger.info(f"FAQ match result: {faq_match}")
+
+                    if faq_match and faq_match['matched']:
+                        response_text = faq_match['answer']
+                        from_faq = True
+                        confidence = faq_match['score']
+                        logger.info(f"Using fallback FAQ response: {response_text[:100]}...")
+                    elif 'courses' in user_message.lower() or 'programs' in user_message.lower():
+                        response_text = "PCDS offers these undergraduate programs: BSIT, BSN, BSRT, BS Criminology, BSHM, and DHRT."
+                        from_faq = True
+                        confidence = 1.0
+                        logger.info("Using hardcoded courses answer as fallback")
+                    elif any(word in user_message.lower() for word in ['enrollment', 'enroll', 'admission', 'admit', 'apply', 'application', 'requirements', 'needed', 'documents']):
+                        response_text = """**For High School Applicants:**
+- Form 138 (Report Card)
+- Birth Certificate
+- Passport-size pictures (4x6)
+
+**For College Applicants:**
+- High School Card or Diploma
+- Good Moral Certificate
+- Birth Certificate
+- Passport-size pictures (4x6)
+
+*Note: No entrance examinations, GPA requirements, or interviews are required for admission to PCDS.*"""
+                        from_faq = True
+                        confidence = 1.0
+                        logger.info("Using hardcoded enrollment requirements answer as fallback")
                     else:
                         response_text = "Thank you for your question. Our AI service is temporarily unavailable. Please check our FAQ or contact support@pcds.edu.ph for assistance."
-                        logger.error(f"AI response failed: {ai_response}")
+                        from_faq = False
+                        confidence = None
+                        logger.error("AI returned empty response and no fallback answer was available")
+            else:
+                logger.warning("AI response unavailable, using FAQ fallback")
+                faq_match = find_faq_match(user_message)
+                logger.info(f"FAQ match result: {faq_match}")
 
-            except Exception as e:
-                logger.error(f"AI response error: {str(e)}")
+                if faq_match and faq_match['matched']:
+                    response_text = faq_match['answer']
+                    from_faq = True
+                    confidence = faq_match['score']
+                    logger.info(f"Using fallback FAQ response: {response_text[:100]}...")
+                elif 'courses' in user_message.lower() or 'programs' in user_message.lower():
+                    response_text = "PCDS offers these undergraduate programs: BSIT, BSN, BSRT, BS Criminology, BSHM, and DHRT."
+                    from_faq = True
+                    confidence = 1.0
+                    logger.info("Using hardcoded courses answer as fallback")
+                elif any(word in user_message.lower() for word in ['enrollment', 'enroll', 'admission', 'admit', 'apply', 'application', 'requirements', 'needed', 'documents']):
+                    response_text = """**For High School Applicants:**
+- Form 138 (Report Card)
+- Birth Certificate
+- Passport-size pictures (4x6)
+
+**For College Applicants:**
+- High School Card or Diploma
+- Good Moral Certificate
+- Birth Certificate
+- Passport-size pictures (4x6)
+
+*Note: No entrance examinations, GPA requirements, or interviews are required for admission to PCDS.*"""
+                    from_faq = True
+                    confidence = 1.0
+                    logger.info("Using hardcoded enrollment requirements answer as fallback")
+                else:
+                    response_text = ai_response.get('response', "Thank you for your question. Our AI service is temporarily unavailable. Please check our FAQ or contact support@pcds.edu.ph for assistance.")
+                    from_faq = False
+                    confidence = None
+                    logger.error(f"AI fallback response used: {response_text}")
+        except Exception as e:
+            logger.error(f"AI response error: {str(e)}")
+            faq_match = find_faq_match(user_message)
+            logger.info(f"FAQ match result after AI error: {faq_match}")
+
+            if faq_match and faq_match['matched']:
+                response_text = faq_match['answer']
+                from_faq = True
+                confidence = faq_match['score']
+            elif 'courses' in user_message.lower() or 'programs' in user_message.lower():
+                response_text = "PCDS offers these undergraduate programs: BSIT, BSN, BSRT, BS Criminology, BSHM, and DHRT."
+                from_faq = True
+                confidence = 1.0
+            elif any(word in user_message.lower() for word in ['enrollment', 'enroll', 'admission', 'admit', 'apply', 'application', 'requirements', 'needed', 'documents']):
+                response_text = """**For High School Applicants:**
+- Form 138 (Report Card)
+- Birth Certificate
+- Passport-size pictures (4x6)
+
+**For College Applicants:**
+- High School Card or Diploma
+- Good Moral Certificate
+- Birth Certificate
+- Passport-size pictures (4x6)
+
+*Note: No entrance examinations, GPA requirements, or interviews are required for admission to PCDS.*"""
+                from_faq = True
+                confidence = 1.0
+            else:
                 response_text = "Thank you for your question. I'm experiencing technical difficulties. Please check our FAQ section or contact support for help."
+                from_faq = False
+                confidence = None
 
         # Save bot message
         bot_msg = Message.objects.create(
