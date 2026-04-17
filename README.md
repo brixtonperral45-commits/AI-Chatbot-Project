@@ -102,7 +102,7 @@ EMAIL_HOST_PASSWORD=your-app-password
 
 # AI Configuration
 OLLAMA_BASE_URL=http://localhost:11434
-OLLAMA_MODEL=llama2
+OLLAMA_MODEL=llama3:8b
 
 # Redis
 REDIS_URL=redis://localhost:6379/0
@@ -120,7 +120,7 @@ SENTRY_DSN=your-sentry-dsn
 
 2. **Pull required models:**
    ```bash
-   ollama pull llama2
+   ollama pull llama3
    ollama pull codellama
    ```
 
