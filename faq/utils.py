@@ -22,6 +22,10 @@ def find_faq_match(user_question, threshold=0.6):
     Returns dict with match status, answer, and faq_id
     """
     user_question_norm = normalize_text(user_question)
+    
+    # Increase threshold for very short queries to avoid false matches
+    if len(user_question.strip()) < 5:
+        threshold = max(threshold, 0.85)
 
     # Get all active FAQs
     faqs = FAQ.objects.filter(is_active=True)

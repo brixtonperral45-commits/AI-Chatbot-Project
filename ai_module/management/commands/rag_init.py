@@ -25,7 +25,7 @@ class Command(BaseCommand):
         if options['stats']:
             rag = PCDSRAGSystem()
             stats = rag.get_stats()
-            self.stdout.write("\n📊 PCDS RAG System Statistics:")
+            self.stdout.write("\nPCDS RAG System Statistics:")
             self.stdout.write("=" * 50)
             self.stdout.write(f"Total document chunks: {stats['total_chunks']}")
             self.stdout.write(f"Has documents: {stats['has_documents']}")
@@ -33,8 +33,8 @@ class Command(BaseCommand):
             self.stdout.write(f"Embedding model: {stats['embedding_model']}")
             return
 
-        self.stdout.write("🚀 Initializing PCDS RAG System...")
-        self.stdout.write("📚 Loading actual PCDS school information...")
+        self.stdout.write("Initializing PCDS RAG System...")
+        self.stdout.write("Loading actual PCDS school information...")
 
         rag = PCDSRAGSystem()
 
@@ -48,19 +48,19 @@ class Command(BaseCommand):
         stats = rag.get_stats()
 
         self.stdout.write(self.style.SUCCESS(
-            f"\n✅ PCDS RAG System Ready!\n"
+            f"\nPCDS RAG System Ready!\n"
             f"   Total chunks: {stats['total_chunks']}\n"
             f"   Storage location: {stats['persist_directory']}\n"
-            f"\n📖 PCDS Information Loaded:\n"
-            f"   • Junior High School (Grades 7-10)\n"
-            f"   • Senior High School (Grades 11-12)\n"
-            f"   • College Degree Programs (BSIT, BSN, BSRT, Criminology, BSHM)\n"
-            f"   • TESDA Programs and NC II Certifications\n"
-            f"   • MWSP Sunday High School for working students\n"
+            f"\nPCDS Information Loaded:\n"
+            f"   - Junior High School (Grades 7-10)\n"
+            f"   - Senior High School (Grades 11-12)\n"
+            f"   - College Degree Programs (BSIT, BSN, BSRT, Criminology, BSHM)\n"
+            f"   - TESDA Programs and NC II Certifications\n"
+            f"   - MWSP Sunday High School for working students\n"
         ))
 
         # Show sample queries
-        self.stdout.write("\n📝 Try these test queries:")
+        self.stdout.write("\nTry these test queries:")
         self.stdout.write('   python manage.py rag_query "What programs does PCDS offer?"')
         self.stdout.write('   python manage.py rag_query "What is MWSP?"')
         self.stdout.write('   python manage.py rag_query "What are the Senior High School tracks?"')

@@ -14,6 +14,14 @@ urlpatterns = [
     path('profile/', views.profile_view, name='profile'),
     path('dashboard/', views.dashboard_view, name='dashboard'),
 
+    # Settings views
+    path('settings/', views.settings_view, name='settings'),
+    path('settings/account/', views.account_settings_view, name='account_settings'),
+    path('settings/preferences/', views.preferences_view, name='preferences'),
+    path('settings/notifications/', views.notifications_view, name='notifications'),
+    path('settings/privacy/', views.privacy_settings_view, name='privacy'),
+    path('settings/change-password/', views.change_password_view, name='change_password'),
+
     # Password reset (using Django's built-in views)
     path('password_reset/', auth_views.PasswordResetView.as_view(
         template_name='accounts/password_reset.html',

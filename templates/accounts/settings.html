@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- Settings Navigation -->
+            <div class="list-group sticky-top">
+                <a href="{% url 'accounts:settings' %}" class="list-group-item list-group-item-action active">
+                    <i class="bi bi-gear"></i> All Settings
+                </a>
+                <a href="{% url 'accounts:account_settings' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-person"></i> Account
+                </a>
+                <a href="{% url 'accounts:preferences' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-sliders"></i> Preferences
+                </a>
+                <a href="{% url 'accounts:notifications' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-bell"></i> Notifications
+                </a>
+                <a href="{% url 'accounts:privacy' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-shield-lock"></i> Privacy & Security
+                </a>
+                <a href="{% url 'accounts:change_password' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-key"></i> Change Password
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-gear"></i> Settings Dashboard
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Account Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-person-circle"></i> Account Settings
+                                    </h5>
+                                    <p class="card-text text-muted">Manage your account information like name and email.</p>
+                                    <a href="{% url 'accounts:account_settings' %}" class="btn btn-sm btn-primary">
+                                        Manage
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Preferences Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-palette"></i> Preferences
+                                    </h5>
+                                    <p class="card-text text-muted">
+                                        Customize your experience: theme ({{ profile.get_theme_display }}), language, and privacy.
+                                    </p>
+                                    <a href="{% url 'accounts:preferences' %}" class="btn btn-sm btn-primary">
+                                        Manage
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Notifications Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-bell"></i> Notifications
+                                    </h5>
+                                    <p class="card-text text-muted">Control email, push notifications, and quiet hours.</p>
+                                    <a href="{% url 'accounts:notifications' %}" class="btn btn-sm btn-primary">
+                                        Manage
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-shield-lock"></i> Privacy & Security
+                                    </h5>
+                                    <p class="card-text text-muted">Manage your profile visibility and security settings.</p>
+                                    <a href="{% url 'accounts:privacy' %}" class="btn btn-sm btn-primary">
+                                        Manage
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Password Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-key"></i> Password
+                                    </h5>
+                                    <p class="card-text text-muted">Change your account password regularly for security.</p>
+                                    <a href="{% url 'accounts:change_password' %}" class="btn btn-sm btn-primary">
+                                        Change Password
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Profile Card -->
+                        <div class="col-md-6 mb-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title">
+                                        <i class="bi bi-file-person"></i> Profile
+                                    </h5>
+                                    <p class="card-text text-muted">Update your profile information and student details.</p>
+                                    <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-primary">
+                                        Edit Profile
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Account Summary -->
+                    <div class="card mt-4 bg-light">
+                        <div class="card-body">
+                            <h5 class="card-title">Account Summary</h5>
+                            <table class="table table-sm mb-0">
+                                <tr>
+                                    <td><strong>Username:</strong></td>
+                                    <td>{{ request.user.username }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Email:</strong></td>
+                                    <td>{{ request.user.email }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>User Type:</strong></td>
+                                    <td>{{ profile.get_user_type_display }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Member Since:</strong></td>
+                                    <td>{{ profile.created_at|date:"F d, Y" }}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Last Updated:</strong></td>
+                                    <td>{{ profile.updated_at|date:"F d, Y H:i" }}</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .sticky-top {
+        top: 20px;
+    }
+    
+    .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+    
+    .card {
+        border: 1px solid #dee2e6;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    }
+</style>
+{% endblock %}

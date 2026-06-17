@@ -12,6 +12,7 @@ class ChatSession(models.Model):
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='chat_sessions', null=True, blank=True)
     session_id = models.CharField(max_length=100, unique=True, default='temp-session')
+    title = models.CharField(max_length=100, default='New Chat', blank=True)
     status = models.CharField(max_length=20, choices=SESSION_STATUS, default='active')
     started_at = models.DateTimeField(auto_now_add=True)
     ended_at = models.DateTimeField(null=True, blank=True)
@@ -36,6 +37,8 @@ class ChatSession(models.Model):
 
     def update_activity(self):
         """Update the last activity timestamp"""
+        from django.utils import timezone
+        self.last_activity = timezone.now()
         self.save(update_fields=['last_activity'])
 
 
@@ -52,6 +55,11 @@ class Message(models.Model):
     is_edited = models.BooleanField(default=False)
     from_faq = models.BooleanField(default=False)
     confidence_score = models.FloatField(null=True, blank=True)
+    
+    # File upload support
+    file = models.FileField(upload_to='chat_uploads/%Y/%m/%d/', null=True, blank=True)
+    file_name = models.CharField(max_length=255, null=True, blank=True)
+    file_type = models.CharField(max_length=100, null=True, blank=True)
 
     class Meta:
         ordering = ['timestamp']

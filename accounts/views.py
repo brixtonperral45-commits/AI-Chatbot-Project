@@ -1,12 +1,17 @@
+from django.http import HttpResponse
 from django.shortcuts import render, redirect
-from django.contrib.auth import login, logout, authenticate
+from django.contrib.auth import login, logout, authenticate, update_session_auth_hash
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_http_methods
-from .forms import LoginForm, UserProfileForm, UserRegistrationForm
-from .models import UserProfile
+from .forms import (
+    LoginForm, UserProfileForm, UserRegistrationForm,
+    PreferencesForm, NotificationSettingsForm, PasswordChangeFormCustom,
+    UserDetailsForm
+)
+from .models import UserProfile, NotificationSettings, ApplicationSettings
 
 
 @csrf_protect
@@ -122,6 +127,9 @@ def profile_view(request):
 def dashboard_view(request):
     """User dashboard showing chat statistics"""
     profile = request.user.userprofile
+    # Ensure notification settings exist
+    if not hasattr(request.user, 'notification_settings'):
+        NotificationSettings.objects.create(user=request.user)
 
     # Get user's chat statistics
     chat_sessions = request.user.chat_sessions.all()
@@ -142,3 +150,161 @@ def dashboard_view(request):
     }
 
     return render(request, 'accounts/dashboard.html', context)
+
+
+@login_required
+@csrf_protect
+@require_http_methods(["GET", "POST"])
+def settings_view(request):
+    """Main settings page"""
+    profile = request.user.userprofile
+    # Create notification settings if it doesn't exist
+    if not hasattr(request.user, 'notification_settings'):
+        NotificationSettings.objects.create(user=request.user)
+    notification_settings = request.user.notification_settings
+
+    if request.method == 'POST':
+        theme = request.POST.get('theme')
+        if theme and theme in dict(UserProfile.THEME_CHOICES).keys():
+            profile.theme = theme
+            profile.save()
+            return HttpResponse(status=204)
+
+    context = {
+        'profile': profile,
+        'notification_settings': notification_settings,
+        'title': 'Settings - PCDS Chatbot'
+    }
+
+    return render(request, 'accounts/settings.html', context)
+
+
+@login_required
+@csrf_protect
+@require_http_methods(["GET", "POST"])
+def account_settings_view(request):
+    """Update account details (name, email)"""
+    user_details_form = UserDetailsForm(instance=request.user)
+    
+    if request.method == 'POST':
+        user_details_form = UserDetailsForm(request.POST, instance=request.user)
+        if user_details_form.is_valid():
+            user_details_form.save()
+            messages.success(request, 'Your account details have been updated successfully.')
+            return redirect('accounts:account_settings')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    
+    context = {
+        'user_details_form': user_details_form,
+        'title': 'Account Settings - PCDS Chatbot'
+    }
+    
+    return render(request, 'accounts/account_settings.html', context)
+
+
+@login_required
+@csrf_protect
+@require_http_methods(["GET", "POST"])
+def preferences_view(request):
+    """Update user preferences (theme, language, privacy)"""
+    profile = request.user.userprofile
+    
+    if request.method == 'POST':
+        form = PreferencesForm(request.POST, instance=profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Your preferences have been updated successfully.')
+            return redirect('accounts:preferences')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = PreferencesForm(instance=profile)
+    
+    context = {
+        'form': form,
+        'profile': profile,
+        'title': 'Preferences - PCDS Chatbot'
+    }
+    
+    return render(request, 'accounts/preferences.html', context)
+
+
+@login_required
+@csrf_protect
+@require_http_methods(["GET", "POST"])
+def notifications_view(request):
+    """Update notification preferences"""
+    # Create notification settings if it doesn't exist
+    if not hasattr(request.user, 'notification_settings'):
+        NotificationSettings.objects.create(user=request.user)
+    notification_settings = request.user.notification_settings
+    
+    if request.method == 'POST':
+        form = NotificationSettingsForm(request.POST, instance=notification_settings)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Your notification settings have been updated successfully.')
+            return redirect('accounts:notifications')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = NotificationSettingsForm(instance=notification_settings)
+    
+    context = {
+        'form': form,
+        'notification_settings': notification_settings,
+        'title': 'Notification Settings - PCDS Chatbot'
+    }
+    
+    return render(request, 'accounts/notifications.html', context)
+
+
+@login_required
+@csrf_protect
+@require_http_methods(["GET", "POST"])
+def privacy_settings_view(request):
+    """Update privacy and security settings"""
+    profile = request.user.userprofile
+    
+    if request.method == 'POST':
+        profile.profile_visibility = request.POST.get('profile_visibility', 'private')
+        profile.show_activity_status = request.POST.get('show_activity_status') == 'on'
+        profile.allow_messages = request.POST.get('allow_messages') == 'on'
+        profile.save()
+        messages.success(request, 'Your privacy settings have been updated successfully.')
+        return redirect('accounts:privacy')
+    
+    context = {
+        'profile': profile,
+        'title': 'Privacy & Security - PCDS Chatbot'
+    }
+    
+    return render(request, 'accounts/privacy_settings.html', context)
+
+
+@login_required
+@csrf_protect
+@require_http_methods(["GET", "POST"])
+def change_password_view(request):
+    """Handle password change"""
+    
+    if request.method == 'POST':
+        form = PasswordChangeFormCustom(request.user, request.POST)
+        if form.is_valid():
+            user = form.save()
+            # Refresh auth token so user stays logged in
+            update_session_auth_hash(request, user)
+            messages.success(request, 'Your password has been changed successfully.')
+            return redirect('accounts:change_password')
+        else:
+            messages.error(request, 'Please correct the errors below.')
+    else:
+        form = PasswordChangeFormCustom(request.user)
+    
+    context = {
+        'form': form,
+        'title': 'Change Password - PCDS Chatbot'
+    }
+    
+    return render(request, 'accounts/change_password.html', context)

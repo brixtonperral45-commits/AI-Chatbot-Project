@@ -1,8 +1,10 @@
 import os
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / '.env', override=True)
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = 'django-insecure-your-secret-key-here-change-in-production'
@@ -112,8 +114,18 @@ LOGOUT_REDIRECT_URL = '/'
 
 # Ollama settings
 OLLAMA_BASE_URL = os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434')
-OLLAMA_MODEL = os.getenv('OLLAMA_MODEL', 'llama3:8b')
-OLLAMA_TIMEOUT = int(os.getenv('OLLAMA_TIMEOUT', 120))
+OLLAMA_MODEL = os.getenv('OLLAMA_MODEL', 'tinyllama:latest')
+OLLAMA_TIMEOUT = int(os.getenv('OLLAMA_TIMEOUT', 60))
+
+# Gemini API settings
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
+GEMINI_MODEL = os.getenv('GEMINI_MODEL', 'models/gemini-2.5-flash')
+
+# Available models for selection
+OLLAMA_AVAILABLE_MODELS = [
+    'tinyllama:latest',  # 637 MB - works on 8GB RAM
+    'llama3:8b',  # 4.7 GB - requires more RAM
+]
 
 # Session settings
 SESSION_ENGINE = 'django.contrib.sessions.backends.db'

@@ -1,0 +1,652 @@
+AI-POWERED SCHOOL INFORMATION CHATBOT USING  
+RETRIEV AL AUGMENTED GENERATION  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+A CAPSTONE PROJECT SUBMITTED TO THE FACULTY OF THE  
+POLYTECHNIC COLLEGE OF DA V AO  DEL SUR INC., DIGOS  
+CITY, DA V AO DEL SUR, IN PARTIAL FULFILMENT  
+OF THE REQUIREMENTS FOR  
+THE DEGREE OF  
+ 
+ 
+ 
+BACHELOR OF SCIENCE IN INFORMATION TECHNOLOGY  
+ 
+ 
+ 
+MEJIAS, HONEY LEE M.  
+PERRAL, BRIXTON M.  
+SANCHEZ, MARY JOY N.  
+ 
+ 
+ 
+ 
+ 
+APRIL 2026  
+ 
+
+CHAPTER 1  
+ 
+ 
+ 
+INTRODUCTION  
+ 
+ 
+ 
+Background of the Study  
+ 
+ 
+ 
+ Educational institutions generate and manage large amounts of information daily, including admission 
+procedures, academic calendars, school policies, and frequently asked questions. Traditionally, schools share this 
+information through websites, printed h andbooks, and bulletin boards. A chatbot can serve as an automated 
+communication tool that enables users to obtain accurate and updated information through simple conversation. 
+It improves accessibility, reduces waiting time, lessens staff workload, and en sures consistent information for 
+students, parents, and staff. 
+RAG is an artificial intelligence framework that combines document retrieval with natural language 
+generation. It first searches for relevant information from a school knowledge base, then uses a language model 
+to generate responses based only on the retri eved content. Its importance lies in delivering fast, accurate, and 
+context -aware answers while ensuring that official school information remains the basis of every response, 
+preventing AI -generated inaccuracies.  
+However, PCDS does not have a dedicated AI -powered chatbot system to manage inquiries from students, 
+parents, and other stakeholders. School personnel manually respond to repetitive questions about schedules, 
+enrollment, and policies, causing delayed respo nses, inconsistent information, and increased workload. Existing 
+rule-based chatbots rely on predefined keywords and cannot understand varied phrasing, while large language 
+models without retrieval may generate inaccurate responses not grounded in official  school documents.  
+Therefore, this study proposes an AI -powered school information chatbot for PCDS using Retrieval -
+Augmented Generation (RAG). This approach combines a retrieval mechanism that searches relevant documents 
+from the school knowledge base with a generative larg e language model that produces context -aware responses. 
+The design ensures every answer is grounded in verified school materials, reduces AI -generated inaccuracies, and 
+allows the knowledge base to be updated without retraining the entire model.  
+OBJECTIVES  
+ 
+ 
+ 
+The main goal of this study is to design, develop, and implement an AI -powered chatbot for school 
+information using Retrieval -Augmented Generation that can answer common questions from students, parents, 
+visitors, and staff  
+ 
+Specific Objectives  
+ 
+1. To develop an admin module that includes the following functionalities:  
+1.1 Manage user accounts ; 
+      1.2 Manage feedback ; and  
+1.3 Manage frequently asked questions (FAQs).  
+2. To implement a user chat module that includes the following functionalities:  
+2.1 View and store chat history ; and  
+2.2 Ask questions about school -related information.  
+3. To integrate a Retrieval -Augmented Generation (RAG) pipeline that retrieves relevant document chunks from 
+a school knowledge base and generates accurate, context -aware answers.  
+4. To evaluate the chatbot's performance using metrics including response accuracy, retrieval precision, response 
+time, and user satisfaction.   
+5. To implement a centralized database system that ensures secure, consistent, and efficient storage of rental 
+transactions, user data, and vehicle information.  
+6. To evaluate the system in terms of:  
+6.1 Functionality ; 
+6.2 Usability ; and  
+6.3 Reliability . 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Purpose and Description  
+ 
+ 
+The purpose of this study is to design, develop, and implement an AI -powered chatbot for PCDS that 
+provides students, parents, visitors, and staff with fast, accurate, and always -available school information. 
+Specifically, the chatbot aims to reduce the wo rkload of school personnel by automating responses to repetitive 
+inquiries, shorten waiting time for stakeholders who need immediate answers, ensure consistent and accurate 
+information even when school policies or schedules change, and provide 24/7 accessi bility outside of school office 
+hours.  
+The proposed system is an AI -powered school information chatbot specifically built for PCDS using 
+Retrieval -Augmented Generation (RAG). School documents such as handbooks, policy files, enrollment guides, 
+and FAQs are stored in a vector database (ChromaDB) . When a user asks a question, the system retrieves the most 
+relevant document chunks and sends them to the LLM (Llama 3 8B via Ollama), which generates a natural answer 
+based strictly on the retrieved documents. Users interact through a simple chat window  on desktop or mobile, 
+while authorized school staff can manage user accounts, view feedback, update FAQs, and upload new documents 
+through an admin dashboard. The system's performance will be evaluated based on response accuracy, retrieval 
+precision, resp onse time, user satisfaction, functionality, usability, and reliability to ensure it meets its intended 
+goals.  
+ 
+Scope and Limitations  
+ 
+ 
+ 
+The scope of the system is only for  PCDS, covering all departments and grade levels regardless of the 
+information gathered. The proponents used only school documents, handbooks, and policy files to answer user 
+questions about tuition, enrollment, schedules , and policies. The said system requires an internet connection to 
+access. It can only be used by the  Admin, who will be the school administrators with complete access to the 
+system, and the  User, who will be the students, parents, and teachers that can on ly ask questions and view chat 
+history.  
+The school chatbot  does not include the following services: Only the information stored in the knowledge 
+base is used and real -time data such as attendance or grades is not included. Secondly, the system does not handle 
+enrollment registration, fee payment s, or grade changes. Thirdly, the chatbot does not remember past 
+conversations. Lastly, the system does not learn automatically from user interactions.  
+ 
+ 
+LITERATURE REVIEW  
+ 
+ 
+ 
+The review of related literature was an essential component of this research study, as it provided a 
+comprehensive understanding of previous studies, concepts, and technologies relevant to the proposed system. 
+The proponents conducted a thorough review of local and foreign literature concerning artificial intelligence, 
+chatbots, natural language processing, and Retrieval -Augmented Generation (RAG) to identify research gaps and 
+establish a strong theoretical foundation for the study. This process also helped  determine the significance of 
+developing an AI -powered school information chatbot for PCDS and guided the design, development, and 
+implementation of the proposed system.  
+ 
+Review of Related Literature  
+ 
+ 
+ 
+According to  Swacha et al. (2025), who conducted a systematic survey of 47 papers on RAG chatbots in 
+education, the study provides strong evidence that RAG effectively overcomes factually incorrect responses — a 
+critical limitation of standard large langua ge models in academic settings. However, the survey is broad and does 
+not focus specifically on school administrative information systems.  
+In the study of  Cabezas et al. (2024), they developed an educational chatbot for high school and college 
+students using LLaMa 7B -chat and Pinecone API. Their system incorporated memory functionality and system 
+prompts, creating a personalized learning expe rience. Nevertheless, their study focused on learning assistance 
+rather than school information inquiries.  
+Similarly,  Maryamah et al. (2024) proposed a RAG chatbot using OpenAI Ada embeddings and GPT -3.5-
+Turbo. Their chatbot stored conversation history and maintained context across multiple queries, evaluated using 
+BLEU and ROUGE scores. On the other hand, their system relied on cloud -based APIs, which may raise privacy 
+concerns for school data.  
+Furthermore,  Husain et al. (2025) developed an academic services chatbot using Gemini 2.5 Pro with a 
+multi -stage RAG pipeline. Their system achieved a high faithfulness score of 0.9100 for factual queries and 
+successfully refused to answer 81.25% of out -of-context questions, effectively preventing AI -generated 
+inaccuracies. However, their study was limited to a single university and may not generalize to K -12 schools like 
+PCDS.  
+In addition,  Oreški et al. (2024) employed a low -code approach using Flowise AI to develop a RAG 
+chatbot for university FAQs. Their implementation demonstrated that RAG applications can be built with minimal 
+coding, making it accessible for non -technical s taff. Despite this advantage, low -code platforms may limit 
+customization options for specific school needs.  
+Likewise,  Amarnath et al. (2024) introduced a RAG chatbot for high school students using a course guide 
+as the primary knowledge source. Their system minimized unreliable outputs by grounding responses in verified 
+course information. Similarly to others, t heir knowledge base was limited to a single document type rather than 
+multiple school information sources.  
+Another relevant study by  Danuarta et al. (2024) tested a RAG model using an elementary school e -book 
+dataset. Their study provided benchmark metrics including context precision (0.69), recall (0.70), and answer 
+relevancy (0.86). However, their domain was limited to physical education and health, not general school 
+information.  
+Lastly,  Nisanth (2025) presented a RAG chatbot for college customer support targeting students, parents, 
+and staff. The system offered 24/7 support, streamlined operations, and reduced staff workload. Nevertheless, the 
+study lacked detailed evaluation metr ics and technical implementation specifics.  
+Overall, existing studies confirm that RAG -based chatbots effectively reduce incorrect information and 
+provide accurate, context -aware responses in educational settings. Therefore, most studies focus on tutoring or 
+course assistance rather than school admi nistrative information. As a result, this study aims to fill that gap by 
+developing a RAG -based chatbot specifically for school information inquiries at PCDS.  
+ 
+ 
+ 
+Review of Related Systems  
+ 
+ 
+ 
+Several existing chatbots have been deployed in educational institutions. This section reviews related 
+systems to establish a baseline for comparing the proposed RAG -based school information chatbot.  
+Traditional Rule -Based Chatbots (Weizenbaum, 1966)  – These systems rely on predefined keywords and 
+decision trees, working well for simple questions like "What is the school phone number?"  However,  they fail 
+with unfamiliar phrasing or complex queries and cannot incorporate new documents without retraining.  
+LLM -Only Chatbots like ChatGPT and Google Bard (Various; Husain et al., 2025; Cabezas et al., 
+2024)  – These systems understand natural language and handle varied phrasing, but they suffer from factually 
+incorrect answers not grounded in official sources, m aking them unacceptable for school use.  
+University -Specific Chatbots by Oreški et al. (2024)  – They developed a low -code RAG chatbot using 
+Flowise AI, proving RAG grounds responses in verified documents, but it is designed for university settings and 
+may not address High School to College needs like PCDS.  
+Furthermore,  commercial chatbots such as Khan Academy's Khanmigo have begun incorporating RAG 
+and provide reliable responses. Despite their reliability, they are proprietary, not open -source, and cannot be 
+easily customized for specific school requirements  or local languages.  
+In comparison with  the proposed system, unlike rule -based chatbots, the proposed system uses RAG to 
+dynamically retrieve information without manual intent training. Unlike LLM -only chatbots, it prevents AI -
+generated inaccuracies by grounding responses in v erified school documents. Unlike commercial systems, it is 
+fully customizable to PCDS's specific policies, documents, and user needs. Moreover, the proposed system 
+includes admin features such as user management, feedback handling, and FAQ management, as w ell as user 
+features like chat history and natural language queries, which are not all present together in any single existing 
+system.  
+ 
+ 
+ 
+ 
+ 
+Concept of the Study  
+ 
+ 
+ 
+The concept of this study is to design and implement an AI -powered school information chatbot using 
+Retrieval -Augmented Generation (RAG) that retrieves answers from official school documents and generates 
+accurate, context -aware responses for students, par ents, teachers, and staff of PCDS. Unlike manual methods and 
+traditional chatbots, the proposed system grounds every answer in verified school materials using a locally hosted 
+Llama 3 8B model, cosine similarity search, and a vector database (ChromaDB). Th is ensures fast, consistent, and 
+always -available information while reducing staff workload and preventing AI -generated inaccuracies.  
+ 
+ 
+Conceptual Framework of the Study  
+ 
+ 
+Figure 1. Conceptual Framew ork 
+ 
+Figure 1 presents the conceptual framework of the AI -powered school information chatbot. The figure 
+shows the key components of the system and how they interact to support its overall functionality. It defines the 
+system boundaries and demonstrates the flow of inpu ts and outputs.
+
+CHAPTER II 
+ 
+ 
+ 
+TECHNNICAL BACKGROUND  
+ 
+ 
+ 
+This chapter presents the technical background of the study, including the technologies, system 
+architecture, and development approaches used in designing and implementing the AI -powered school 
+information chatbot. It discusses the integration of web devel opment tools and artificial intelligence techniques, 
+particularly the use of Retrieval -Augmented Generation (RAG) for accurate information retrieval and response 
+generation. Furthermore, it outlines the processes and components involved in developing a rel iable and efficient 
+system for delivering school -related information.  
+ 
+ 
+Software Design  
+ 
+ 
+ 
+This chapter presents the technical foundation of the AI -powered school information chatbot. It discusses 
+the software design, system architecture, technical details of the project, and the tools used to build the system.  
+ 
+Figure 2. Software Design  
+
+ 
+ 
+Figure 2 presents the software design of the proposed AI -powered school information chatbot using 
+Retrieval -Augmented Generation (RAG). The design is composed of several interconnected modules that work 
+together to receive user queries, retrieve relevant school in formation, generate accurate responses, and display 
+them through the chatbot interface.  
+The User Interface Module is the front -end component visible to users. It consists of a chat window 
+embedded in the school website where students, parents, teachers, and staff can type questions and receive 
+responses in a conversational format. The interfa ce is accessible on both desktop and mobile devices.  
+The Question Processing Module receives the user’s input and prepares it for further processing. It cleans 
+and normalizes the text by removing unnecessary spaces or special characters before forwarding the query to the 
+retrieval module.  
+The Retrieval Module (RAG) serves as the core component of the system. It converts the user’s question 
+into an embedding or numerical representation that captures semantic meaning. The query embedding is then 
+compared with stored document embeddings in the  vector database using cosine similarity. Based on this 
+comparison, the system retrieves the top relevant document chunks that may contain the correct answer. This 
+retrieval process ensures that responses are grounded in verified school documents rather th an relying solely on 
+the LLM’s internal knowledge.  
+The Vector Database Module stores processed school documents such as handbooks, policy files, 
+schedules, and announcements. Before storage, documents are divided into smaller text chunks, converted into 
+embeddings, and indexed for fast retrieval. This allo ws the system to quickly locate relevant information when a 
+user submits a query.  
+The Generator Module (LLM) receives both the original question and the retrieved document chunks. 
+Using a controlled prompt, the large language model generates a natural and context -aware answer based only on 
+the retrieved information. This significantly r educes hallucinations and improves response reliability.  
+The Response Formatter Module organizes the generated output before presenting it to the user. It may 
+include formatting improvements and optional source citations to indicate where the information was obtained.  
+The software design also includes a fallback mechanism. If no relevant document chunks meet the required 
+similarity threshold, the system bypasses the LLM and returns a message informing the user that the requested 
+information could not be found. This prev ents the generation of inaccurate or misleading answer . 
+ 
+System Architecture  
+ 
+ 
+ 
+ 
+Figure 3. System Architectu re 
+ 
+Figure 3 shows the system architecture of the proposed AI -powered school information chatbot using a 
+client -server model. The client side consists of the user's web browser, where users access the school website and 
+interact with the chatbot through a chat window. When a user submits a question, the browser sends the request 
+to the server. The server contains the main components of the system, including the retrieval module, vector 
+database, large language model (LLM), and admin module. First, the retrieval module r eceives the user query and 
+converts it into an embedding using the same embedding model applied to stored documents. The system then 
+searches the vector database using cosine similarity to identify the most relevant document chunks related to the 
+question.  
+
+If the retrieved similarity score does not meet the required threshold, the system returns a fallback response 
+stating that no relevant information was found. If relevant results are available, the retrieved document chunks 
+and the user's query are combine d into a prompt and forwarded to the LLM. The LLM generates a context -aware 
+response based only on the retrieved documents. The generated answer is then sent back to the client browser and 
+displayed in the chatbot interface, with optional source citations.  The admin module is responsible for managing 
+uploaded school documents, FAQs, user accounts, and feedback data. These resources are stored and indexed in 
+the vector database to keep the chatbot knowledge base updated. This architecture ensures fast retrie val, accurate 
+responses, reduced AI -generated inaccuracies, and efficient deployment since the LLM and database can run 
+locally on the school server without requiring external API services.  
+Technicality of the Project  
+ 
+ 
+ 
+This section explains the core technical concepts that make the RAG chatbot work.  
+ 
+Figure 4. Technicality of the Project  
+ 
+            The system uses a Retrieval -Augmented Generation (RAG) approach to ensure accurate and reliable 
+responses. When a user submits a query, it is converted into an embedding, which represents its meaning in 
+numerical form. This embedding is compared with docum ent embeddings stored in a vector database using cosine  
+similarity to retrieve the most relevant information.  
+
+            The retrieved document chunks are then combined with the user’s query and passed to a large language 
+model, which generates a response based only on the provided context. If no relevant information is found, the 
+system returns a fallback messag e instead of generating an answer.  
+          The chatbot uses a locally deployed language model for improved data privacy and reduced cost. However, 
+the system does not retain conversation memory and requires manual updating of documents for new information.  
+ 
+Project Tools  
+ 
+ 
+Table 1 presents the list of tools and technologies used in developing the proposed system.  
+ 
+Table 1. List of tools and technologies used in the study.   
+Category  Tool / Technology  Purpose  
+Backend Technologies  Python 3.9+  Main programming language for AI/ML and RAG  
+implementation  
+ Django 4.2.7  Web framework with built -in admin panel,  ORM,  
+ and security  
+ SQLite 3.x  Lightweight database for storing user accounts,  
+chat history, feedback, and FAQs  
+ Django REST Framework 3.14.0  Build RESTful API endpoints for frontend - 
+backend communication  
+AI & LLM Technologies  Ollama  Local LLM runner to run Llama 3  8B offline  
+without API fees  
+ Llama 3 8B  Large language model for  generating  
+context -aware answers  
+ LangChain 0.1.x  RAG framework for document loading,  
+text splitting, and retrieval logic  
+ ChromaDB 0.4.x  Vector database for storing and searching  
+document embeddings  
+ Sentence Transformers 2.2.x  Embedding model to convert text  
+into numerical vectors  
+Frontend Technologies  HTML5  Structure the chat interface on  
+the school website  
+ CSS3  Styling for custom design and  
+responsive layout  
+ 
+Continuation from Table 1…  
+ 
+ 
+   
+JavaScript (ES6)  Add interactivity and handle user  input without  
+page reload  
+ Bootstrap 5.3.0  UI framework for professional and  responsive  
+ design  
+ Font Awesome 6.4.0  Icons for visual appeal and easy identification  
+ jQuery 3.6.0  Simplify DOM manipulation and AJAX calls  
+Development Tools  virtualenv/venv  Create isolated Python environment for  
+dependency management  
+ Git Version control to track code changes  
+ VS Code  Code editor with Python/Django support  
+ Chrome DevTools  Debugging and testing frontend interface  
+API & Integration Tools  REST API  Communication between frontend and  
+ backend  
+ CSRF Tokens  Security protection against unauthorized  
+ requests  
+ JSON  Data exchange format between frontend  
+and backend  
+ Fetch API  Send asynchronous AJAX requests from  
+JavaScript to  
+backend  
+Document Processing (RAG)  PyPDF  Read and extract text from PDF documents  
+ python -docx  Read and extract text from Microsoft Word  
+documents  
+ TextLoader  Load plain text files into the system  
+ RecursiveCharacterTextSplitter  Split documents into chunks of 500  
+ characters  with overlap  
+              
+           Table 1  shows the list of tools and technologies used in developing the AI -powered school information 
+chatbot, categorized into Backend Technologies, AI & LLM Technologies, Frontend Technologies, Development 
+Tools, API & Integration Tools, and Document Proc essing (RAG), along with their corresponding descriptions.   
+METHODOLOGY  
+ 
+ 
+ 
+Development Approach  
+ 
+ 
+ 
+The study follows the Software Development Life Cycle (SDLC) model. The five phases are Planning, 
+Designing, Coding, Testing, and Implementation. This approach ensures the project is built step by step with clear 
+deliverables at each stage.  
+ 
+Planning  
+The planning phase focuses on understanding the current situation, identifying problems, and defining 
+what the new system needs to do.  
+  
+Context Flow Diagram  
+Figure 5 presents the AI school chatbot system interacting with users (students, parents, staff) who send 
+queries, an admin who manages documents and feedback, and a knowledge base that supplies information for 
+responses.  
+ 
+Figure 5. Context Flow Diagram  
+  
+
+Existing Process Flow  
+In the current setup, when a student or parent has a question about tuition, enrollment, schedules, or 
+policies, they usually go to the school office in person, call during office hours, or send a message and wait for a 
+reply. A staff member receives the q uestion, looks up the answer, and responds. If the same question is asked by 
+many people, the staff member repeats the same answer multiple times. This process is slow, inconsistent, and 
+takes time away from other tasks.  
+ 
+Figure 6. Existing Process Flow  
+ 
+              Figure 6  shows the step -by-step process of how school inquiries are currently handled. The flow starts 
+when a student or parent raises a question. The question is sent to a school staff member. The staff member 
+manually searches for the answer from available docum ents. The staff member then responds to the user. If the 
+same question is asked again, the process repeats from the start .
+
+Proposed Process Flow  
+ 
+ 
+ 
+The proposed system introduces an AI -powered chatbot accessible via a web -based chat interface. Users 
+(students, parents, and staff) can ask questions directly, and the chatbot processes these queries using a Retrieval -
+Augmented Generation (RAG) approach. It retrieves relevant information from a knowledge base and delivers 
+accurate, real -time responses, significantly improving efficiency and accessibility compared to the existing 
+manual process.  
+ 
+ 
+Figure 7.  Proposed Process Flo w
+ 
+ 
+ 
+ 
+System Requirements Specification  
+ 
+The SRS formally defines the functional and non -functional requirements of the AI -powered school 
+information chatbot system. Functional requirements include user interaction (allowing students, parents, and staff 
+to ask questions), document retrieval from the knowledge base, response generation using RAG for accurate 
+
+answers, and admin management for updating documents, FAQs, user accounts, and feedback. Non -functional 
+requirements cover system performance (fast response times), accuracy (reliable information), usability (intuitive 
+interface), security (data protection ), and scalability (supporting growth in users and documents). This SRS serves 
+as the foundational blueprint for system design and development.  
+ 
+DESIGNING  
+ 
+ 
+ 
+The designing phase focuses on preparing the structure, layout, and technical plan of the proposed AI -
+powered school information chatbot. In this stage, the proponents create diagrams and models that serve as guides 
+for system development. It ensures that all features, processes, and components are clearly planned before coding 
+begins. The main outputs of this phase include the System Design, System Flowchart, Use Case Diagram, and 
+Infrastructure Design.  
+ 
+ 
+System Design  
+ 
+ 
+ 
+Figure 8. System Design  
+
+ 
+The System Design presents the overall structure of the chatbot system and the connection between its 
+major components. It shows how the user interface, chatbot processing modules, database, and admin panel 
+interact to deliver accurate school -related infor mation. This serves as the blueprint of the system to ensure 
+organized and efficient development.  
+ 
+SYSTEM FLOWCHART  
+ 
+ 
+ 
+ 
+Figure 9. System Flowchart  
+ 
+The System Flowchart illustrates the step -by-step process of how the chatbot works. It begins when the 
+user submits a question, followed by query processing, information retrieval from the knowledge base, answer 
+generation, and response display. It also in cludes decision points such as whether relevant information is found 
+or not. This helps explain the logic and flow of the system clearly.  
+ 
+ 
+ 
+ 
+
+Use Case Diagram  
+ 
+ 
+ 
+ 
+Figure 9. Use Case Diagram  
+ 
+The figure 9 presents the use case diagram of the AI -powered school information chatbot using Retrieval -
+Augmented Generation (RAG), showing the interactions between the Admin and User within the system. The  
+Admin is responsible for managing documents, FAQs, announcements, user accounts, feedback, and system 
+reports, while the User interacts with the chatbot by asking questions, viewing chat history, and providing 
+feedback. When a user submits a query, the sys tem retrieves relevant information from the knowledge base and 
+generates a response using a language model. The diagram also illustrates the internal RAG process, where queries 
+are processed, matched with stored data, and used to produce accurate and conte xt-based answers.  
+ 
+
+ 
+Infrastructure  
+ 
+ 
+Figure 10. Infrastructure  
+ 
+ 
+Figure 10 presents the infrastructure design of the AI -powered school information chatbot. The diagram 
+shows user devices (desktops, laptops, or mobile phones) connected to the school server through an internet 
+connection and firewall. Inside the school ne twork, the application server (Django) handles user requests and 
+communicates with three main components: the SQLite database for storing user accounts, chat history, feedback, 
+and FAQs; the ChromaDB vector database for storing document embeddings; and the  local LLM server (Ollama 
+with Llama 3 8B) for generating answers. The knowledge base storage containing school documents such as 
+handbooks, policy files, and enrollment guides is also shown as a source for document processing and indexing.  
+ 
+Coding  
+ 
+ 
+ 
+The coding phase is the stage where the approved system design is converted into a fully functional 
+software application through structured programming and module integration. In this study, the backend of the 
+AI-powered school information chatbot is devel oped using Python and the Django Framework to manage server -
+side operations such as request handling, user authentication, database transactions, API routing, and 
+
+administrative functions. Django is also used to create the admin dashboard where authorized personnel can 
+manage frequently asked questions (FAQs), feedback records, user accounts, and uploaded school documents.  
+The frontend of the system is developed using HTML5, CSS3, JavaScript, and Bootstrap 5 to create a 
+responsive, accessible, and user -friendly chat interface compatible with desktop and mobile devices. JavaScript 
+and AJAX/Fetch API are used to send user quer ies asynchronously to the server and display chatbot responses 
+without reloading the webpage.  
+The artificial intelligence component is implemented using a Retrieval -Augmented Generation (RAG) 
+architecture. LangChain is used to connect the system modules responsible for document loading, text chunking, 
+embedding generation, retrieval, and prompt con struction. Sentence Transformers generate vector embeddings 
+for both user queries and school documents. These embeddings are stored in ChromaDB, which serves as the 
+vector database for semantic similarity search.  
+For response generation, the system uses Llama 3 8B deployed locally through Ollama. When a user 
+submits a question, the system retrieves the most relevant document chunks from the vector database and forwards 
+them to the language model. The model then gen erates a natural language response based strictly on the retrieved 
+content. This coding phase ensures that all modules are properly integrated, functional, secure, and aligned with 
+the project objectives.  
+ 
+Testing  
+ 
+ 
+The testing phase is con ducted to verify that the developed chatbot system meets all functional and non -
+functional requirements before deployment. This phase ensures that the system is accurate, stable, secure, and 
+user-friendly. Several forms of testing are performed to evaluate  different aspects of system performance.  
+Functional Testing is conducted to confirm that each module operates correctly according to its intended 
+purpose. This includes testing user login, chat submission, document retrieval, answer generation, FAQ 
+management, feedback management, chat history st orage, and admin dashboard operations. Each feature is 
+checked to ensure correct input processing and expected output generation.  
+Performance Testing is performed to measure the speed and efficiency of the chatbot under normal and 
+repeated usage. This includes evaluating response time, retrieval speed from the vector database, processing 
+delays, and system stability during multiple simultaneous requests. The goal is to ensure that users receive answers 
+within an acceptable time frame.  
+Accuracy Testing is used to determine whether the chatbot provides correct and relevant answers based 
+on official school documents. Different school -related queries such as enrollment schedules, tuition requirements, 
+grading policies, uniforms, and announc ements are tested to verify that responses are grounded in the knowledge 
+base.  
+Usability Testing is conducted with selected participants such as students, parents, teachers, and staff. 
+Users interact with the chatbot and evaluate the interface based on ease of use, readability, navigation, clarity of 
+responses, and overall satisfacti on. Feedback gathered during this stage is used to improve user experience.  
+Security Testing is also considered to ensure that user data, administrator accounts, and stored records are 
+protected from unauthorized access. Validation checks, secure authentication, and CSRF protection are reviewed 
+to maintain system integrity.  
+The testing phase helps identify bugs, inconsistencies, and performance issues so that corrections can be 
+made before the system is officially implemented.  
+ 
+Implementation  
+ 
+ 
+ 
+The implementation phase is the final stage of the project where the tested and completed chatbot system 
+is deployed for actual use within the school environment. During this phase, the system is installed on the 
+designated local server or web hosting plat form and integrated into the official school website, allowing users to 
+access the chatbot through a web browser.  
+Once deployed, students, parents, teachers, visitors, and staff can use the chatbot to ask school -related 
+questions regarding admissions, schedules, school policies, announcements, office hours, contact information, 
+and other frequently requested concerns.  The chatbot becomes available anytime, providing immediate responses 
+without requiring direct staff assistance.  
+Authorized administrators are provided with access to the system’s admin dashboard. Through this panel, 
+they can upload new school documents, update frequently asked questions, manage user accounts, review chat 
+logs, monitor feedback submissions, and maintain the knowledge base. When new policies or announcements are 
+released, administrators can update the stored documents and re -index the database so that the chatbot reflects the 
+latest information.  
+Initial user orientation may also be conducted to familiarize staff and users with the chatbot’s features and 
+limitations. System monitoring is continuously performed after deployment to observe uptime, response quality, 
+usage statistics, and possible tech nical issues. Regular maintenance, bug fixes, software updates, and knowledge 
+base improvements are carried out to ensure long -term reliability and efficiency.  
+Overall, the implementation phase ensures the successful deployment of the chatbot system and supports 
+its continuous operation as a reliable, accessible, and sustainable information service for the entire school 
+communit y.
+ 
+ 
+References  
+ 
+ 
+Amarnath, N. S., et al. (2024). An Intelligent Retrieval Augmented Generation Chatbot for Contextually -Aware 
+Conversations to Guide Hi gh School Students.  2024 4th International Conference on Sustainable Expert Systems 
+(ICSES) . 
+ 
+Cabezas, D., et al. (2024). Integrating a LLaMa -based Chatbot with Augmented Retrieval Generation as a 
+Complementary Educational Tool for High School and College Students.  2024 Conference Proceedings . 
+ 
+Danuarta, L., et al. (2024). Retrieval -Augmented Generation (RAG) Large Language Model For Educational 
+Chatbot.  2024 Ninth International Conference on Informatics and Computing (ICIC) . 
+ 
+Husain, M. L., et al. (2025). Development of an Academic Services Chatbot Based on Retrieval -Augmented 
+Generation (RAG).  Brilliance: Research of Artificial Intelligence . 
+ 
+Maryamah, M., et al. (2024). Chatbots in Academia: A Retrieval -Augmented Generation Approach for Improved 
+Efficient Information Access.  2024 16th International Conference on Knowledge and Smart Technology (KST) . 
+ 
+Nisanth, P. (2025). RAG -Based AI Chatbot for Student and Institutional Assistance.  International Journal for 
+Research in Applied Science and Engineering Technology . 
+ 
+Oreški, D., et al. (2024). Retrieval Augmented Generation in Large Language Models: Development of AI Chatbot 
+for Student Support.  2024 Conference Proceedings . 
+ 
+Swacha, J., et al. (2025). Retrieval -Augmented Generation (RAG) Chatbots for Education: A Survey of 
+Applications.  Applied Sciences . 
+
+ 
+ 

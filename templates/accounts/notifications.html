@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-md-3">
+            <!-- Settings Navigation -->
+            <div class="list-group sticky-top">
+                <a href="{% url 'accounts:settings' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-gear"></i> All Settings
+                </a>
+                <a href="{% url 'accounts:account_settings' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-person"></i> Account
+                </a>
+                <a href="{% url 'accounts:preferences' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-sliders"></i> Preferences
+                </a>
+                <a href="{% url 'accounts:notifications' %}" class="list-group-item list-group-item-action active">
+                    <i class="bi bi-bell"></i> Notifications
+                </a>
+                <a href="{% url 'accounts:privacy' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-shield-lock"></i> Privacy & Security
+                </a>
+                <a href="{% url 'accounts:change_password' %}" class="list-group-item list-group-item-action">
+                    <i class="bi bi-key"></i> Change Password
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-bell"></i> Notification Settings
+                    </h4>
+                </div>
+                <div class="card-body">
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <!-- Email Notifications -->
+                        <div class="mb-4">
+                            <h5 class="border-bottom pb-2">
+                                <i class="bi bi-envelope"></i> Email Notifications
+                            </h5>
+                            
+                            <div class="form-check mb-3">
+                                {{ form.email_chat_messages }}
+                                <label class="form-check-label" for="{{ form.email_chat_messages.id_for_label }}">
+                                    Chat Messages
+                                </label>
+                                <small class="text-muted d-block">
+                                    Receive email when you get new messages
+                                </small>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                {{ form.email_faq_updates }}
+                                <label class="form-check-label" for="{{ form.email_faq_updates.id_for_label }}">
+                                    FAQ Updates
+                                </label>
+                                <small class="text-muted d-block">
+                                    Get notified about new FAQs and knowledge base updates
+                                </small>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                {{ form.email_system_alerts }}
+                                <label class="form-check-label" for="{{ form.email_system_alerts.id_for_label }}">
+                                    System Alerts
+                                </label>
+                                <small class="text-muted d-block">
+                                    Important system updates and maintenance notices
+                                </small>
+                            </div>
+
+                            <div class="form-check">
+                                {{ form.email_weekly_summary }}
+                                <label class="form-check-label" for="{{ form.email_weekly_summary.id_for_label }}">
+                                    Weekly Summary
+                                </label>
+                                <small class="text-muted d-block">
+                                    Receive a weekly digest of your activity
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Push Notifications -->
+                        <div class="mb-4">
+                            <h5 class="border-bottom pb-2">
+                                <i class="bi bi-bell-fill"></i> Push Notifications
+                            </h5>
+                            
+                            <div class="form-check mb-3">
+                                {{ form.push_messages }}
+                                <label class="form-check-label" for="{{ form.push_messages.id_for_label }}">
+                                    Messages
+                                </label>
+                                <small class="text-muted d-block">
+                                    Get push notifications for new messages
+                                </small>
+                            </div>
+
+                            <div class="form-check mb-3">
+                                {{ form.push_reminders }}
+                                <label class="form-check-label" for="{{ form.push_reminders.id_for_label }}">
+                                    Reminders
+                                </label>
+                                <small class="text-muted d-block">
+                                    Remind me about important events
+                                </small>
+                            </div>
+
+                            <div class="form-check">
+                                {{ form.push_updates }}
+                                <label class="form-check-label" for="{{ form.push_updates.id_for_label }}">
+                                    Updates
+                                </label>
+                                <small class="text-muted d-block">
+                                    Get notified about content updates
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Notification Frequency -->
+                        <div class="mb-4">
+                            <h5 class="border-bottom pb-2">Notification Frequency</h5>
+                            
+                            {% for value, label in form.notification_frequency.field.choices %}
+                                <div class="form-check mb-2">
+                                    <input type="radio" class="form-check-input" name="notification_frequency" 
+                                           id="freq_{{ value }}" value="{{ value }}" 
+                                           {% if form.notification_frequency.value == value %}checked{% endif %}>
+                                    <label class="form-check-label" for="freq_{{ value }}">
+                                        {{ label }}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <!-- Quiet Hours -->
+                        <div class="mb-4">
+                            <h5 class="border-bottom pb-2">
+                                <i class="bi bi-moon"></i> Quiet Hours
+                            </h5>
+                            
+                            <div class="form-check mb-3">
+                                {{ form.enable_quiet_hours }}
+                                <label class="form-check-label" for="{{ form.enable_quiet_hours.id_for_label }}">
+                                    Enable Quiet Hours
+                                </label>
+                                <small class="text-muted d-block">
+                                    Disable notifications during specific hours
+                                </small>
+                            </div>
+
+                            <div id="quietHoursContainer" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="{{ form.quiet_hours_start.id_for_label }}" class="form-label">
+                                            Start Time
+                                        </label>
+                                        {{ form.quiet_hours_start }}
+                                    </div>
+
+                                    <div class="col-md-6 mb-3">
+                                        <label for="{{ form.quiet_hours_end.id_for_label }}" class="form-label">
+                                            End Time
+                                        </label>
+                                        {{ form.quiet_hours_end }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="mb-4 p-3 bg-light rounded">
+                            <h6 class="mb-2">Summary</h6>
+                            <ul class="mb-0">
+                                <li>Email notifications: 
+                                    <strong id="emailCount">4</strong> enabled
+                                </li>
+                                <li>Push notifications: 
+                                    <strong id="pushCount">3</strong> enabled
+                                </li>
+                                <li>Frequency: 
+                                    <strong id="freqDisplay">Instant</strong>
+                                </li>
+                                <li>Quiet hours: 
+                                    <strong id="quietDisplay">Disabled</strong>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="mt-4 pt-3 border-top">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check"></i> Save Notification Settings
+                            </button>
+                            <a href="{% url 'accounts:settings' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Toggle quiet hours container
+    document.getElementById('{{ form.enable_quiet_hours.id_for_label }}').addEventListener('change', function() {
+        document.getElementById('quietHoursContainer').style.display = this.checked ? 'block' : 'none';
+        updateSummary();
+    });
+
+    // Initialize quiet hours display
+    window.addEventListener('load', function() {
+        document.getElementById('quietHoursContainer').style.display = 
+            document.getElementById('{{ form.enable_quiet_hours.id_for_label }}').checked ? 'block' : 'none';
+        updateSummary();
+    });
+
+    // Update summary
+    function updateSummary() {
+        // Count email notifications
+        const emailChecks = document.querySelectorAll('input[name^="email_"]');
+        let emailCount = 0;
+        emailChecks.forEach(cb => { if (cb.checked) emailCount++; });
+        document.getElementById('emailCount').textContent = emailCount;
+
+        // Count push notifications
+        const pushChecks = document.querySelectorAll('input[name^="push_"]');
+        let pushCount = 0;
+        pushChecks.forEach(cb => { if (cb.checked) pushCount++; });
+        document.getElementById('pushCount').textContent = pushCount;
+
+        // Get frequency
+        const freq = document.querySelector('input[name="notification_frequency"]:checked');
+        document.getElementById('freqDisplay').textContent = freq ? freq.nextElementSibling.textContent.trim() : 'Not set';
+
+        // Get quiet hours
+        const quietEnabled = document.getElementById('{{ form.enable_quiet_hours.id_for_label }}').checked;
+        document.getElementById('quietDisplay').textContent = quietEnabled ? 'Enabled' : 'Disabled';
+    }
+
+    // Listen for changes
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('change', updateSummary);
+    });
+</script>
+
+<style>
+    .sticky-top {
+        top: 20px;
+    }
+    
+    .list-group-item.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+    }
+</style>
+{% endblock %}

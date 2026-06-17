@@ -65,6 +65,7 @@ a {
   padding: 0.75rem;
   border-radius: 10px;
   max-width: 80%;
+  white-space: pre-wrap;
 }
 
 .message--user {
@@ -84,6 +85,39 @@ a {
   animation: blink 1s infinite;
   color: #64748b;
   font-weight: bold;
+}
+
+/* Typing Indicator */
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background-color: #64748b;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typing-bounce 1.4s infinite ease-in-out both;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing-bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1.0); }
+}
+
+.loading-message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #64748b;
+  font-style: italic;
 }
 
 @keyframes blink {

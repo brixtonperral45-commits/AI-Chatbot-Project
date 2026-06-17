@@ -1,0 +1,8 @@
+{
+  "response": "Hello! 👋 Welcome to PCDS. I'm here to help answer your questions about our institution. What would you like to know? You can ask about:\n\n• Admission requirements and application process\n• Our programs and courses\n• Campus facilities and student life\n• Any other inquiries",
+  "session_id": 41,
+  "message_id": 354,
+  "from_faq": false,
+  "confidence": 1.0,
+  "model": "llama3:8b"
+}

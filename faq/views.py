@@ -22,7 +22,7 @@ def faq_list(request):
     """Public FAQ list view"""
     # Get search query
     query = request.GET.get('q', '').strip()
-    category_id = request.GET.get('category')
+    category_slug = request.GET.get('category')
 
     faqs = FAQ.objects.filter(is_active=True).select_related('category')
 
@@ -34,14 +34,19 @@ def faq_list(request):
             Q(keywords__icontains=query)
         )
 
-    if category_id:
-        faqs = faqs.filter(category_id=category_id)
+    if category_slug:
+        faqs = faqs.filter(category__slug=category_slug)
 
     # Order by views and creation date (helpfulness_score is a property, not a field)
     faqs = faqs.order_by('-views_count', '-created_at')
 
     # Get categories for filter
     categories = Category.objects.filter(is_active=True).order_by('order', 'name')
+    
+    # Get selected category object if specified
+    selected_category = None
+    if category_slug:
+        selected_category = Category.objects.filter(slug=category_slug).first()
 
     # Pagination
     paginator = Paginator(faqs, 10)
@@ -50,9 +55,10 @@ def faq_list(request):
 
     context = {
         'page_obj': page_obj,
+        'faqs': page_obj,
         'categories': categories,
         'query': query,
-        'selected_category': category_id,
+        'selected_category': selected_category,
         'title': 'Frequently Asked Questions - PCDS'
     }
 
@@ -343,21 +349,27 @@ def faq_analytics(request):
     """FAQ analytics dashboard (staff only)"""
     # Overall statistics
     total_faqs = FAQ.objects.filter(is_active=True).count()
-    total_views = FAQ.objects.filter(is_active=True).aggregate(total=Count('views'))['total'] or 0
-    avg_helpfulness = FAQ.objects.filter(is_active=True).aggregate(avg=Avg('helpfulness_score'))['avg'] or 0
+    total_views = FAQ.objects.filter(is_active=True).aggregate(total=Count('views_count'))['total'] or 0
+    
+    # Calculate average helpfulness manually since it's a property
+    faqs = FAQ.objects.filter(is_active=True)
+    avg_helpfulness = 0
+    if faqs.exists():
+        total_helpfulness = sum(faq.helpfulness_score for faq in faqs)
+        avg_helpfulness = total_helpfulness / faqs.count()
 
     # Top viewed FAQs
-    top_viewed = FAQ.objects.filter(is_active=True).order_by('-views')[:10]
+    top_viewed = FAQ.objects.filter(is_active=True).order_by('-views_count')[:10]
 
-    # Most helpful FAQs
-    most_helpful = FAQ.objects.filter(is_active=True).order_by('-helpfulness_score')[:10]
+    # Most helpful FAQs (sort by helpfulness_score manually)
+    most_helpful = sorted(faqs, key=lambda x: x.helpfulness_score, reverse=True)[:10]
 
     # Category breakdown
     category_breakdown = []
     categories = Category.objects.filter(is_active=True)
     for category in categories:
         faq_count = FAQ.objects.filter(category=category, is_active=True).count()
-        views = FAQ.objects.filter(category=category, is_active=True).aggregate(total=Count('views'))['total'] or 0
+        views = FAQ.objects.filter(category=category, is_active=True).aggregate(total=Count('views_count'))['total'] or 0
         category_breakdown.append({
             'category': category,
             'faq_count': faq_count,

@@ -16,6 +16,7 @@ urlpatterns = [
     path('session/new/', views.create_new_session, name='create_new_session'),
 
     # API endpoints
+    path('send/', views.send_message, name='send'),
     path('api/send-message/', views.send_message, name='send_message'),
     path('api/submit-feedback/', views.submit_feedback, name='submit_feedback'),
     path('api/session/<int:session_id>/messages/', views.get_session_messages, name='get_session_messages'),

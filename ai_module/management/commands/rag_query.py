@@ -25,14 +25,14 @@ class Command(BaseCommand):
             ))
             return
 
-        self.stdout.write(f"\n🔍 Searching PCDS documents for: {query}")
+        self.stdout.write(f"\nSearching PCDS documents for: {query}")
         self.stdout.write("=" * 70)
 
         results = rag.search_documents(query, n_results)
 
         if results:
             for i, result in enumerate(results, 1):
-                self.stdout.write(f"\n📄 Result {i}:")
+                self.stdout.write(f"\nResult {i}:")
                 self.stdout.write(f"   Source: {result['metadata'].get('title', 'PCDS Document')}")
                 self.stdout.write(f"   Category: {result['metadata'].get('category', 'General')}")
                 self.stdout.write(f"   Relevance: {result['relevance_score']:.2%} (distance: {result.get('distance', 0):.4f})")
@@ -40,4 +40,4 @@ class Command(BaseCommand):
                 self.stdout.write(f"   {result['content'][:500]}...")
                 self.stdout.write("\n" + "-" * 70)
         else:
-            self.stdout.write("❌ No results found. Try rephrasing your question.")
+            self.stdout.write("No results found. Try rephrasing your question.")

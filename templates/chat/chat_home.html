@@ -7,7 +7,7 @@
 <div class="container-fluid h-100">
     <div class="row h-100 g-0">
         <!-- Sidebar -->
-        <div class="col-lg-3 bg-light border-end" style="min-height: 100vh; overflow-y: auto;">
+        <div class="col-lg-3 bg-light border-end" style="min-height: 100vh; overflow-y: auto;" data-dark-style="sidebar">
             <div class="p-3">
                 <a href="{% url 'chat:create_new_session' %}" class="btn btn-primary w-100 mb-3">
                     <i class="fas fa-plus me-2"></i>New Chat
@@ -20,6 +20,7 @@
                         {% for session in chat_sessions %}
                         <a href="{% url 'chat:session_detail' session.id %}" 
                            class="list-group-item list-group-item-action {% if session.id == current_session.id %}active{% endif %}">
+                            <div class="fw-bold text-truncate">{{ session.title|default:"New Chat" }}</div>
                             <div class="d-flex justify-content-between">
                                 <small>{{ session.started_at|date:"M d, H:i" }}</small>
                                 <small class="text-muted">{{ session.started_at|date:"M d" }}</small>
@@ -38,10 +39,10 @@
         <!-- Main Chat Area -->
         <div class="col-lg-9 d-flex flex-column" style="height: 100vh;">
             <!-- Header -->
-            <div class="bg-white border-bottom p-3 shadow-sm">
+            <div class="bg-white border-bottom p-3 shadow-sm" data-dark-style="header">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h5 class="mb-0">PCDS Chatbot</h5>
+                        <h5 class="mb-0" id="current-chat-title">{{ current_session.title|default:"PCDS Chatbot" }}</h5>
                         {% if current_session %}
                         <small class="text-muted">{{ current_session.started_at|date:"M d, Y" }}</small>
                         {% else %}
@@ -49,12 +50,43 @@
                         {% endif %}
                     </div>
                     <div class="btn-group" role="group">
+                        <div class="dropdown">
+                            <button class="btn btn-outline-primary dropdown-toggle d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-robot me-1"></i> <span id="current-model-display">Gemini 2.5 Flash</span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#" onclick="selectModel('models/gemini-2.5-flash', 'Gemini 2.5 Flash')">Gemini 2.5 Flash (Recommended)</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="selectModel('models/gemini-2.0-flash', 'Gemini 2.0 Flash')">Gemini 2.0 Flash</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="selectModel('tinyllama:latest', 'TinyLlama')">TinyLlama</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="selectModel('llama3:8b', 'Llama 3 8B')">Llama 3 8B</a></li>
+                            </ul>
+                        </div>
                         <a href="{% url 'chat:chat_history' %}" class="btn btn-sm btn-outline-primary">
                             <i class="fas fa-history"></i> History
                         </a>
                         <a href="{% url 'accounts:profile' %}" class="btn btn-sm btn-outline-secondary">
                             <i class="fas fa-user"></i> Profile
                         </a>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="bg-light rounded-3 p-3 border">
+                        <div class="d-flex align-items-center mb-2">
+                            <i class="fas fa-lightbulb text-warning me-2"></i>
+                            <strong>Suggested questions</strong>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2" id="suggested-questions-container">
+                            {% if suggested_faqs %}
+                                {% for faq in suggested_faqs %}
+                                <button type="button" class="btn btn-outline-primary btn-sm suggested-question-btn" data-question="{{ faq.question }}">{{ faq.question }}</button>
+                                {% endfor %}
+                            {% else %}
+                                <button type="button" class="btn btn-outline-primary btn-sm suggested-question-btn" data-question="What are the enrollment requirements?">Enrollment requirements</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm suggested-question-btn" data-question="How much is the enrollment registration fee?">Enrollment fee</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm suggested-question-btn" data-question="How can I apply for a scholarship?">Scholarship application</button>
+                                <button type="button" class="btn btn-outline-primary btn-sm suggested-question-btn" data-question="What documents are needed for admission?">Admission documents</button>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -64,8 +96,8 @@
                 {% if messages_list %}
                     {% for message in messages_list %}
                     <div class="d-flex mb-3 {% if message.sender == 'user' %}justify-content-end{% else %}justify-content-start{% endif %}">
-                        <div class="{% if message.sender == 'user' %}bg-primary text-white{% else %}bg-white border{% endif %} rounded-lg p-3" style="max-width: 60%;">
-                            <p class="mb-0">{{ message.content }}</p>
+                        <div class="{% if message.sender == 'user' %}bg-primary text-white{% else %}bg-white border{% endif %} rounded-lg p-3 chat-bubble">
+                            <div class="message-content mb-0" style="white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere;">{{ message.content }}</div>
                             <small class="{% if message.sender == 'user' %}text-light{% else %}text-muted{% endif %}">
                                 {{ message.timestamp|date:"H:i" }}
                             </small>
@@ -83,11 +115,41 @@
             <!-- Input Area -->
             <div class="bg-white border-top p-3 shadow-sm">
                 <form id="chat-form">
+                    {% csrf_token %}
+                    <div class="row g-2 align-items-end mb-3">
+                        <div class="col-md-5 col-lg-4">
+                            <label for="model-select" class="form-label mb-1">Reply mode</label>
+                            <select id="model-select" class="form-select">
+                                {% for model_key, model_meta in available_models.items %}
+                                <option value="{{ model_key }}" {% if model_key == default_model %}selected{% endif %}>
+                                    {{ model_meta.label }} ({{ model_key }})
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-7 col-lg-8">
+                            <div id="model-description" class="small text-muted pt-md-4">
+                                Pick Fast for shorter waits or Best Quality for stronger cloud answers.
+                            </div>
+                        </div>
+                    </div>
+                    <div id="file-preview-container" class="mb-2 d-none">
+                        <div class="badge bg-secondary p-2 d-flex align-items-center" style="width: fit-content;">
+                            <i class="fas fa-file me-2"></i>
+                            <span id="file-name-display"></span>
+                            <button type="button" class="btn-close btn-close-white ms-2" id="remove-file-btn" style="font-size: 0.5rem;"></button>
+                        </div>
+                    </div>
                     <div class="input-group">
-                        <input type="text" class="form-control form-control-lg" 
+                        <button class="btn btn-outline-secondary" type="button" id="attach-btn" title="Attach file">
+                            <i class="fas fa-paperclip"></i>
+                        </button>
+                        <input type="file" id="file-input" class="d-none" accept=".txt,.pdf,.doc,.docx">
+                        <textarea class="form-control form-control-lg" 
                                id="chat-input" name="content" 
                                placeholder="Type your message here..." 
-                               autocomplete="off">
+                               rows="1"
+                               autocomplete="off"></textarea>
                         <button class="btn btn-primary" type="submit">
                             <i class="fas fa-paper-plane"></i> Send
                         </button>
@@ -126,11 +188,58 @@
         scroll-behavior: smooth;
     }
 
+    .chat-bubble {
+        display: inline-flex;
+        flex-direction: column;
+        flex: 0 1 auto;
+        align-self: flex-start;
+        width: auto;
+        max-width: min(70%, 560px);
+        min-width: 0;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-bubble p {
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+        overflow-wrap: anywhere !important;
+        margin-bottom: 0;
+    }
+
+    .message-content {
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+        overflow-wrap: anywhere !important;
+    }
+
+    #chat-messages > .d-flex.justify-content-end .chat-bubble {
+        align-self: flex-end;
+    }
+
     .list-group-item-action:hover {
         background-color: #e9ecef;
     }
+
+    .suggested-question-btn.active {
+        background-color: #0d6efd !important;
+        border-color: #0d6efd !important;
+        color: white !important;
+        transform: scale(0.98);
+    }
+
+    .suggested-question-btn {
+        transition: all 0.2s ease-in-out;
+    }
+
+    .suggested-question-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
 </style>
 
+{{ available_models|json_script:"available-chat-models" }}
 <script>
 document.getElementById('voice-btn').addEventListener('click', function() {
     // Placeholder for voice input functionality
@@ -139,5 +248,7 @@ document.getElementById('voice-btn').addEventListener('click', function() {
 
 // Set current session ID for AJAX send
 window.currentSessionId = {% if current_session %}{{ current_session.id }}{% else %}null{% endif %};
+const availableModelsNode = document.getElementById('available-chat-models');
+window.availableChatModels = availableModelsNode ? JSON.parse(availableModelsNode.textContent) : {};
 </script>
 {% endblock %}

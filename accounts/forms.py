@@ -1,7 +1,7 @@
 from django import forms
-from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.models import User
-from .models import UserProfile
+from .models import UserProfile, NotificationSettings, ApplicationSettings
 
 
 class UserRegistrationForm(UserCreationForm):
@@ -110,3 +110,81 @@ class UserProfileForm(forms.ModelForm):
                 raise forms.ValidationError("Grade level is required for students.")
 
         return cleaned_data
+
+
+class PreferencesForm(forms.ModelForm):
+    """Form for user preferences (theme, language, privacy)"""
+    
+    class Meta:
+        model = UserProfile
+        fields = ['theme', 'language', 'profile_visibility', 'show_activity_status', 'allow_messages']
+        widgets = {
+            'theme': forms.RadioSelect(attrs={'class': 'form-check-input'}),
+            'language': forms.Select(attrs={'class': 'form-select'}),
+            'profile_visibility': forms.Select(attrs={'class': 'form-select'}),
+            'show_activity_status': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'allow_messages': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+        }
+
+
+class NotificationSettingsForm(forms.ModelForm):
+    """Form for notification preferences"""
+    
+    class Meta:
+        model = NotificationSettings
+        fields = [
+            'email_chat_messages', 'email_faq_updates', 'email_system_alerts', 'email_weekly_summary',
+            'push_messages', 'push_reminders', 'push_updates',
+            'notification_frequency',
+            'enable_quiet_hours', 'quiet_hours_start', 'quiet_hours_end'
+        ]
+        widgets = {
+            'email_chat_messages': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'email_faq_updates': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'email_system_alerts': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'email_weekly_summary': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'push_messages': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'push_reminders': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'push_updates': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'notification_frequency': forms.RadioSelect(attrs={'class': 'form-check-input'}),
+            'enable_quiet_hours': forms.CheckboxInput(attrs={'class': 'form-check-input'}),
+            'quiet_hours_start': forms.TimeInput(attrs={
+                'class': 'form-control',
+                'type': 'time'
+            }),
+            'quiet_hours_end': forms.TimeInput(attrs={
+                'class': 'form-control',
+                'type': 'time'
+            }),
+        }
+
+
+class PasswordChangeFormCustom(PasswordChangeForm):
+    """Custom password change form with Bootstrap styling"""
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
+
+
+class UserDetailsForm(forms.ModelForm):
+    """Form for updating basic user details"""
+    first_name = forms.CharField(max_length=30, required=True)
+    last_name = forms.CharField(max_length=30, required=True)
+    email = forms.EmailField(required=True)
+
+    class Meta:
+        model = User
+        fields = ['first_name', 'last_name', 'email']
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+        if User.objects.filter(email=email).exclude(pk=self.instance.pk).exists():
+            raise forms.ValidationError("This email is already in use.")
+        return email

@@ -19,6 +19,7 @@
                         {% for session in recent_sessions %}
                         <a href="{% url 'chat:session_detail' session.id %}" 
                            class="list-group-item list-group-item-action {% if session.id == current_session.id %}active{% endif %}">
+                            <div class="fw-bold text-truncate">{{ session.title|default:"New Chat" }}</div>
                             <div class="d-flex justify-content-between">
                                 <small>{{ session.started_at|date:"M d, H:i" }}</small>
                                 <small class="text-muted">{{ session.started_at|date:"M d" }}</small>
@@ -37,7 +38,7 @@
             <div class="bg-white border-bottom p-3 shadow-sm">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h5 class="mb-0">Chat Session</h5>
+                        <h5 class="mb-0">{{ current_session.title|default:"Chat Session" }}</h5>
                         <small class="text-muted">{{ current_session.started_at|date:"M d, Y H:i" }}</small>
                     </div>
                     <div class="btn-group" role="group">
@@ -60,11 +61,11 @@
                     {% for message in messages_list %}
                     <div class="d-flex mb-3 {% if message.sender == 'user' %}justify-content-end{% else %}justify-content-start{% endif %}">
                         <div class="{% if message.sender == 'user' %}bg-primary text-white{% else %}bg-white border{% endif %} rounded-lg p-3" style="max-width: 70%;">
-                            <p class="mb-2">{{ message.content }}</p>
+                            <div class="mb-2" style="white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere;">{{ message.content }}</div>
                             <small class="{% if message.sender == 'user' %}text-light{% else %}text-muted{% endif %}">
                                 {{ message.timestamp|date:"H:i" }}
                             </small>
-                            
+
                             {% if message.sender == 'assistant' %}
                             <div class="mt-2 pt-2 border-top border-muted">
                                 <button class="btn btn-sm btn-light" onclick="copyMessage(this)">

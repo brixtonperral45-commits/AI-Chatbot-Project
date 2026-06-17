@@ -2,16 +2,34 @@
  * PCDS Chatbot Main JavaScript
  */
 
+console.log('main.js loaded successfully');
+
 // Global variables
 let chatSocket = null;
 let currentSessionId = null;
 let currentRequest = null; // Track current request to cancel if needed
+let selectedFile = null; // Track selected file for upload
+const DEFAULT_REQUEST_TIMEOUT_MS = 300000; // 5 minutes for slow hardware
+const SLOW_MODEL_TIMEOUT_MS = 600000; // 10 minutes for very slow models
+let selectedModel = 'tinyllama:latest'; // Default model
 
 // Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', function() {
+function initializeMain() {
+    // Set currentSessionId from template if available
+    if (typeof window.currentSessionId !== 'undefined' && window.currentSessionId) {
+        currentSessionId = window.currentSessionId;
+        console.log('Initialized currentSessionId from template:', currentSessionId);
+    }
+    
     initializeComponents();
     setupEventListeners();
-});
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeMain);
+} else {
+    initializeMain();
+}
 
 /**
  * Initialize all components
@@ -48,6 +66,8 @@ function setupEventListeners() {
 
     // Chat functionality
     setupChatFunctionality();
+    setupSuggestedQuestions();
+    setupModelSelector();
 
     // Form validation
     setupFormValidation();
@@ -91,25 +111,111 @@ function setupChatFunctionality() {
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
     const chatMessages = document.getElementById('chat-messages');
+    const attachBtn = document.getElementById('attach-btn');
+    const fileInput = document.getElementById('file-input');
+    const removeFileBtn = document.getElementById('remove-file-btn');
+    const filePreviewContainer = document.getElementById('file-preview-container');
+    const fileNameDisplay = document.getElementById('file-name-display');
+
+    console.log('Setting up chat functionality:', { chatForm, chatInput, chatMessages });
 
     if (chatForm && chatInput && chatMessages) {
-        // Initialize WebSocket connection if available
-        initializeWebSocket();
+        console.log('Chat elements found, setting up event listeners');
 
         // Handle form submission
         chatForm.addEventListener('submit', function(e) {
+            console.log('Form submit event triggered');
             e.preventDefault();
             const message = chatInput.value.trim();
-
-            if (message) {
-                sendMessage(message);
+            
+            if (message || selectedFile) {
+                sendMessage(message, selectedFile);
                 chatInput.value = '';
+                // Clear file
+                selectedFile = null;
+                if (fileInput) fileInput.value = '';
+                if (filePreviewContainer) filePreviewContainer.classList.add('d-none');
             }
         });
+
+        // File attachment logic
+        if (attachBtn && fileInput) {
+            attachBtn.addEventListener('click', () => fileInput.click());
+            
+            fileInput.addEventListener('change', function() {
+                if (this.files && this.files[0]) {
+                    selectedFile = this.files[0];
+                    if (fileNameDisplay) fileNameDisplay.textContent = selectedFile.name;
+                    if (filePreviewContainer) filePreviewContainer.classList.remove('d-none');
+                    console.log('File selected:', selectedFile.name);
+                }
+            });
+        }
+
+        if (removeFileBtn) {
+            removeFileBtn.addEventListener('click', function() {
+                selectedFile = null;
+                if (fileInput) fileInput.value = '';
+                if (filePreviewContainer) filePreviewContainer.classList.add('d-none');
+            });
+        }
+
+        // Voice input logic
+        const voiceBtn = document.getElementById('voice-btn');
+        if (voiceBtn) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (SpeechRecognition) {
+                const recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.lang = 'en-US';
+                recognition.interimResults = false;
+                recognition.maxAlternatives = 1;
+
+                let isRecognizing = false;
+
+                voiceBtn.addEventListener('click', function() {
+                    if (isRecognizing) {
+                        recognition.stop();
+                        return;
+                    }
+                    recognition.start();
+                });
+
+                recognition.onstart = function() {
+                    isRecognizing = true;
+                    voiceBtn.classList.add('btn-danger');
+                    voiceBtn.classList.remove('btn-outline-secondary');
+                    chatInput.placeholder = 'Listening...';
+                };
+
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    chatInput.value = transcript;
+                    chatInput.style.height = 'auto';
+                    chatInput.style.height = chatInput.scrollHeight + 'px';
+                };
+
+                recognition.onerror = function(event) {
+                    console.error('Speech recognition error:', event.error);
+                    showToast('Voice input error: ' + event.error, 'danger');
+                };
+
+                recognition.onend = function() {
+                    isRecognizing = false;
+                    voiceBtn.classList.remove('btn-danger');
+                    voiceBtn.classList.add('btn-outline-secondary');
+                    chatInput.placeholder = 'Type your message here...';
+                };
+            } else {
+                voiceBtn.title = 'Voice input not supported in this browser';
+                voiceBtn.disabled = true;
+            }
+        }
 
         // Handle Enter key
         chatInput.addEventListener('keypress', function(e) {
             if (e.key === 'Enter' && !e.shiftKey) {
+                console.log('Enter key pressed');
                 e.preventDefault();
                 chatForm.dispatchEvent(new Event('submit'));
             }
@@ -120,41 +226,131 @@ function setupChatFunctionality() {
             this.style.height = 'auto';
             this.style.height = (this.scrollHeight) + 'px';
         });
+    } else {
+        console.error('Chat elements not found:', { chatForm, chatInput, chatMessages });
     }
+}
+
+/**
+ * Setup suggested questions click behavior
+ */
+function setupSuggestedQuestions() {
+    // Remove any existing event listeners to prevent duplicates
+    const container = document.getElementById('suggested-questions-container');
+    
+    if (!container) {
+        console.warn('Suggested questions container not found, falling back to document listener');
+    }
+
+    const target = container || document;
+    
+    // Use event delegation with better error handling
+    const handleSuggestedQuestionClick = function(e) {
+        const button = e.target.closest('.suggested-question-btn');
+        if (!button) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const question = button.getAttribute('data-question') || button.dataset.question;
+        console.log('Suggested question clicked:', question);
+        
+        if (!question) {
+            console.error('No question text found on button');
+            return;
+        }
+
+        // Visual feedback
+        button.classList.add('active');
+        setTimeout(() => button.classList.remove('active'), 200);
+
+        const chatInput = document.getElementById('chat-input');
+        if (chatInput) {
+            chatInput.value = question;
+            // Force textarea resize
+            chatInput.style.height = 'auto';
+            chatInput.style.height = chatInput.scrollHeight + 'px';
+            chatInput.focus();
+        }
+
+        // Send the message with a small delay to show the input being filled
+        setTimeout(() => {
+            try {
+                console.log('Sending message from suggested question');
+                sendMessage(question);
+                
+                // Clear input after a short delay to ensure UI shows it's been sent
+                if (chatInput) {
+                    setTimeout(() => {
+                        if (chatInput.value === question) {
+                            chatInput.value = '';
+                            chatInput.style.height = 'auto';
+                        }
+                    }, 100);
+                }
+            } catch (error) {
+                console.error('Error sending message from suggested question:', error);
+                // Fallback: try to just submit the form if sendMessage failed
+                const chatForm = document.getElementById('chat-form');
+                if (chatForm) {
+                    chatForm.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+                }
+            }
+        }, 50);
+    };
+
+    // Remove existing listener if any
+    target.removeEventListener('click', handleSuggestedQuestionClick);
+    
+    // Add the event listener
+    target.addEventListener('click', handleSuggestedQuestionClick);
+    
+    console.log('Suggested questions event listener setup complete');
+}
+
+/**
+ * Setup model selector text and defaults
+ */
+function setupModelSelector() {
+    const modelSelect = document.getElementById('model-select');
+    const modelDescription = document.getElementById('model-description');
+
+    if (!modelSelect) {
+        return;
+    }
+
+    const availableModels = window.availableChatModels || {};
+    const updateModelDescription = () => {
+        selectedModel = modelSelect.value;
+        const selectedModelMeta = availableModels[selectedModel];
+        if (modelDescription && selectedModelMeta) {
+            modelDescription.textContent = `${selectedModelMeta.description} ${
+                selectedModel === 'deepseek-v3.1:671b-cloud'
+                    ? 'This cloud model may take a few more seconds.'
+                    : ''
+            }`.trim();
+        }
+    };
+
+    selectedModel = modelSelect.value;
+    modelSelect.addEventListener('change', updateModelDescription);
+    updateModelDescription();
 }
 
 /**
  * Initialize WebSocket connection for real-time chat
  */
 function initializeWebSocket() {
-    if (typeof WebSocket !== 'undefined' && window.location.protocol === 'http:') {
-        // For development, use ws://
-        const wsUrl = `ws://${window.location.host}/ws/chat/`;
-        chatSocket = new WebSocket(wsUrl);
-
-        chatSocket.onopen = function(e) {
-            console.log('WebSocket connection established');
-        };
-
-        chatSocket.onmessage = function(e) {
-            const data = JSON.parse(e.data);
-            receiveMessage(data);
-        };
-
-        chatSocket.onclose = function(e) {
-            console.log('WebSocket connection closed');
-        };
-
-        chatSocket.onerror = function(e) {
-            console.error('WebSocket error:', e);
-        };
-    }
+    // Temporarily disable WebSocket to use AJAX for title generation
+    chatSocket = null;  // Force null to ensure AJAX is used
+    console.log('WebSocket disabled - using AJAX for title generation');
 }
 
 /**
  * Send message to chatbot
  */
-function sendMessage(message) {
+function sendMessage(message, file = null) {
+    console.log('sendMessage called with:', { message, file: file ? file.name : 'none' });
     const chatMessages = document.getElementById('chat-messages');
 
     // Cancel any ongoing request
@@ -164,20 +360,21 @@ function sendMessage(message) {
     }
 
     // Add user message to UI
-    addMessageToUI(message, 'user');
+    const displayMessage = file ? `${message}\n\n📎 Attached: ${file.name}`.trim() : message;
+    addMessageToUI(displayMessage, 'user');
 
     // Show typing indicator
     showTypingIndicator();
 
-    // Send via WebSocket if available, otherwise use AJAX
-    if (chatSocket && chatSocket.readyState === WebSocket.OPEN) {
+    // Send via WebSocket if available (currently files only supported via AJAX)
+    if (!file && chatSocket && chatSocket.readyState === WebSocket.OPEN) {
         chatSocket.send(JSON.stringify({
             'message': message,
             'session_id': currentSessionId
         }));
     } else {
-        // Fallback to AJAX
-        sendMessageAjax(message);
+        // Fallback to AJAX or use AJAX for files
+        sendMessageAjax(message, file);
     }
 }
 
@@ -196,8 +393,8 @@ function isUserAuthenticated() {
 /**
  * Send message via AJAX
  */
-function sendMessageAjax(message) {
-    console.log('Sending message:', message);
+function sendMessageAjax(message, file = null) {
+    console.log('Sending message via AJAX:', { message, file: file ? file.name : 'none' });
     
     // Cancel any previous request
     if (currentRequest) {
@@ -207,83 +404,113 @@ function sendMessageAjax(message) {
     
     // Check if user is authenticated
     const isAuth = isUserAuthenticated();
-    console.log('User authenticated:', isAuth);
     
+    // Note: Guest chat is allowed via demo sessions in the backend
     if (!isAuth) {
-        console.log('User not authenticated, showing login message');
-        addMessageToUI('Please log in to use the chatbot.', 'bot', true);
-        return;
+        console.log('User not authenticated, using guest mode');
     }
 
     const csrfToken = getCSRFToken();
-    console.log('CSRF token:', csrfToken ? 'present' : 'missing');
+    let body;
+    let headers = {
+        'X-CSRFToken': csrfToken
+    };
 
-    // Create AbortController for this request
+    if (file) {
+        // Use FormData for file uploads
+        body = new FormData();
+        body.append('message', message);
+        body.append('session_id', currentSessionId || '');
+        body.append('model', selectedModel || 'llama3:8b');
+        body.append('file', file);
+        // Do NOT set Content-Type header when using FormData, 
+        // the browser will set it automatically with the boundary
+    } else {
+        // Use JSON for regular messages
+        headers['Content-Type'] = 'application/json';
+        body = JSON.stringify({
+            message: message,
+            session_id: currentSessionId,
+            model: selectedModel || 'llama3:8b'
+        });
+    }
+
+    const requestTimeoutMs = (selectedModel || '').includes('llama3:8b') || 
+                             (selectedModel || '').includes('tinyllama')
+        ? SLOW_MODEL_TIMEOUT_MS
+        : DEFAULT_REQUEST_TIMEOUT_MS;
+
     const controller = new AbortController();
     currentRequest = controller;
-
-    fetch('/chat/api/send-message/', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json',
-            'X-CSRFToken': csrfToken
-        },
-        body: JSON.stringify({
-            'message': message,
-            'session_id': currentSessionId
-        }),
-        signal: controller.signal
-        // No timeout - let the backend handle it
-    })
-    .then(response => {
-        console.log('Response status:', response.status);
-        console.log('Response headers:', response.headers.get('content-type'));
-        
-        // Check if response is HTML (redirect to login)
-        const contentType = response.headers.get('content-type');
-        if (contentType && contentType.includes('text/html')) {
-            console.log('Received HTML response - likely redirect to login');
-            throw new Error('AUTH_REQUIRED');
+    const timeoutId = setTimeout(() => {
+        if (currentRequest === controller) {
+            console.warn('Request timed out after', requestTimeoutMs, 'ms');
+            controller.abort('timeout');
         }
+    }, requestTimeoutMs);
+
+    const fetchPromise = fetch('/chat/api/send-message/', {
+        method: 'POST',
+        headers: headers,
+        body: body,
+        signal: controller.signal
+    });
+    console.log('Fetch promise created:', fetchPromise);
+
+    fetchPromise
+    .then(response => {
+        console.log('Fetch promise resolved with response');
+        console.log('Raw response received:', response);
+        console.log('Response status:', response.status);
+        console.log('Response headers:', [...response.headers.entries()]);
         
         if (!response.ok) {
-            console.log('Response not ok:', response.status, response.statusText);
             throw new Error(`HTTP ${response.status}: ${response.statusText}`);
         }
         return response.json();
     })
     .then(data => {
-        console.log('Response data:', data);
-        currentRequest = null; // Clear current request
+        console.log('Parsed response data:', data);
+        clearTimeout(timeoutId);
+        if (currentRequest === controller) {
+            currentRequest = null;
+        }
         hideTypingIndicator();
         if (data.success) {
             currentSessionId = data.session_id;
-            addMessageToUI(data.response, 'bot', true);
-        } else if (data.error) {
-            console.error('Server error:', data.error);
-            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
+            addMessageToUI(data.response, 'bot', true, { model: data.model });
+            
+            // Update session title if provided
+            console.log('Session title received:', data.session_title);
+            if (data.session_title) {
+                updateSessionTitle(data.session_title);
+            }
+            
+            // Update suggested FAQs
+            if (data.suggested_faqs && data.suggested_faqs.length > 0) {
+                updateSuggestedQuestions(data.suggested_faqs);
+            }
+            
+            // Display follow-up questions
+            if (data.follow_up_questions && data.follow_up_questions.length > 0) {
+                displayFollowUpQuestions(data.follow_up_questions);
+            }
         } else {
-            console.error('Unexpected response:', data);
             addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
         }
     })
     .catch(error => {
-        currentRequest = null; // Clear current request
-        console.error('Error caught:', error);
+        console.error('Fetch completely failed:', error);
+        clearTimeout(timeoutId);
+        if (currentRequest === controller) {
+            currentRequest = null;
+        }
         hideTypingIndicator();
-        
         if (error.name === 'AbortError') {
-            console.log('Request was cancelled');
-            return; // Don't show error message for cancelled requests
+            addMessageToUI('The selected model is still thinking and the request timed out in the browser. Please try again, or switch to Best Quality mode if Llama 3 stays too slow on this computer.', 'bot', true);
+            return;
         }
-        
-        if (error.message === 'AUTH_REQUIRED') {
-            console.log('Authentication required - session expired');
-            addMessageToUI('Your session has expired. Please log in again to continue chatting.', 'bot', true);
-        } else {
-            console.log('Other error:', error.message);
-            addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
-        }
+        addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
     });
 }
 
@@ -294,7 +521,7 @@ function receiveMessage(data) {
     hideTypingIndicator();
 
     if (data.type === 'bot_response') {
-        addMessageToUI(data.message, 'bot', true);
+        addMessageToUI(data.message, 'bot', true, { model: data.model });
         currentSessionId = data.session_id;
     } else if (data.type === 'error') {
         addMessageToUI('Sorry, I encountered an error. Please try again.', 'bot', true);
@@ -304,28 +531,66 @@ function receiveMessage(data) {
 /**
  * Add message to UI
  */
-function addMessageToUI(message, sender, useTypingAnimation = false) {
-    console.log('addMessageToUI called:', { message: message.substring(0, 50) + '...', sender, useTypingAnimation });
+function addMessageToUI(message, sender, useTypingAnimation = false, metadata = {}) {
+    console.log('addMessageToUI called:', { message: message.substring(0, 50) + '...', sender, useTypingAnimation, metadata });
     const chatMessages = document.getElementById('chat-messages');
+    console.log('chatMessages element:', chatMessages);
+
+    if (!chatMessages) {
+        console.error('chatMessages element not found!');
+        return;
+    }
+
+    // Create message container with same structure as template
+    const messageContainer = document.createElement('div');
+    messageContainer.className = `d-flex mb-3 ${sender === 'user' ? 'justify-content-end' : 'justify-content-start'}`;
+    console.log('Created message container with class:', messageContainer.className);
+
     const messageDiv = document.createElement('div');
-    messageDiv.className = `message ${sender} fade-in`;
+    messageDiv.className = `${sender === 'user' ? 'bg-primary text-white' : 'bg-white border'} rounded-lg p-3 chat-bubble`;
 
     const messageContent = document.createElement('div');
-    messageContent.className = 'message-content';
+    messageContent.className = 'message-content mb-0';
+    messageContent.style.whiteSpace = 'pre-wrap';
+    messageContent.style.wordWrap = 'break-word';
+    messageContent.style.overflowWrap = 'anywhere';
 
-    // Always append the element to DOM first
+    // Add timestamp
+    const timestamp = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    const timestampElement = document.createElement('small');
+    timestampElement.className = sender === 'user' ? 'text-light' : 'text-muted';
+    timestampElement.textContent = timestamp;
+
+    let debugModelElement = null;
+    if (sender === 'bot' && metadata.model) {
+        debugModelElement = document.createElement('div');
+        debugModelElement.className = 'chat-debug-model';
+        debugModelElement.textContent = `Answered by: ${metadata.model}`;
+    }
+
+    // Append elements
     messageDiv.appendChild(messageContent);
-    chatMessages.appendChild(messageDiv);
+    messageDiv.appendChild(document.createElement('br')); // Add line break
+    messageDiv.appendChild(timestampElement);
+    if (debugModelElement) {
+        messageDiv.appendChild(debugModelElement);
+    }
+    messageContainer.appendChild(messageDiv);
+    chatMessages.appendChild(messageContainer);
+    console.log('Message appended to chatMessages');
+
+    // Scroll to bottom
     chatMessages.scrollTop = chatMessages.scrollHeight;
 
-    if (sender === 'bot' && useTypingAnimation) {
+    const shouldAnimate = sender === 'bot' && useTypingAnimation && message.length <= 220;
+    if (shouldAnimate) {
         console.log('Using typing animation for bot message');
         // Use typing animation for bot messages
         typeText(messageContent, message);
     } else {
         console.log('Using instant display');
-        // Regular instant display
-        messageContent.textContent = message;
+        // Regular instant display - convert line breaks to <br> for HTML
+        messageContent.innerHTML = message.replace(/\n/g, '<br>');
     }
 }
 
@@ -350,7 +615,7 @@ function typeText(element, text) {
             element.classList.remove('typing');
             console.log('Typing animation completed');
         }
-    }, 80); // Slower typing speed for better visibility
+    }, 12); // Faster typing to avoid feeling "stuck"
 }
 
 /**
@@ -358,19 +623,28 @@ function typeText(element, text) {
  */
 function showTypingIndicator() {
     const chatMessages = document.getElementById('chat-messages');
-    const indicator = document.createElement('div');
-    indicator.className = 'message bot typing-indicator';
-    indicator.id = 'typing-indicator';
-    indicator.innerHTML = `
-        <div class="message-content">
-            <div class="spinner-border spinner-border-sm me-2" role="status">
-                <span class="visually-hidden">Loading...</span>
-            </div>
-            Thinking...
+    const indicatorContainer = document.createElement('div');
+    indicatorContainer.className = 'd-flex mb-3 justify-content-start';
+    indicatorContainer.id = 'typing-indicator';
+
+    const indicatorDiv = document.createElement('div');
+    indicatorDiv.className = 'bg-white border rounded-lg p-3 chat-bubble';
+
+    const thinkingMessage = selectedModel === 'llama3:8b'
+        ? 'Llama 3 is thinking... this may take up to 2 minutes on local hardware.'
+        : selectedModel === 'deepseek-v3.1:671b-cloud'
+            ? 'DeepSeek is thinking... this may take a few more seconds.'
+            : 'Thinking...';
+
+    indicatorDiv.innerHTML = `
+        <div class="spinner-border spinner-border-sm me-2" role="status">
+            <span class="visually-hidden">Loading...</span>
         </div>
+        ${thinkingMessage}
     `;
 
-    chatMessages.appendChild(indicator);
+    indicatorContainer.appendChild(indicatorDiv);
+    chatMessages.appendChild(indicatorContainer);
     chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
@@ -480,8 +754,18 @@ function getCSRFToken() {
 }
 
 /**
- * Utility function to show toast notifications
+ * Debug function to check current state
  */
+window.debugChat = () => {
+    console.log('Current session ID:', currentSessionId);
+    console.log('Window session ID:', window.currentSessionId);
+    console.log('Chat messages element:', document.getElementById('chat-messages'));
+    const messages = document.getElementById('chat-messages');
+    console.log('Message count:', messages ? messages.children.length : 0);
+    console.log('WebSocket state:', chatSocket ? chatSocket.readyState : 'No WebSocket');
+    console.log('User authenticated:', isUserAuthenticated());
+    console.log('CSRF token:', getCSRFToken() ? 'present' : 'missing');
+};
 function showToast(message, type = 'info') {
     const toastContainer = document.getElementById('toast-container') || createToastContainer();
 
@@ -537,9 +821,126 @@ function copyToClipboard(text) {
     }
 }
 
+/**
+ * Update session title in UI
+ */
+function updateSessionTitle(title) {
+    console.log('Updating session title to:', title);
+    
+    // Update main chat header
+    const titleElement = document.getElementById('current-chat-title');
+    if (titleElement) {
+        titleElement.textContent = title;
+    }
+    
+    // Update sidebar if current session is visible
+    const currentSessionLink = document.querySelector('.list-group-item.active');
+    if (currentSessionLink) {
+        const titleDiv = currentSessionLink.querySelector('.fw-bold');
+        if (titleDiv) {
+            titleDiv.textContent = title;
+        }
+    }
+}
+
+/**
+ * Debug function for suggested questions
+ */
+window.debugSuggestedQuestions = () => {
+    const container = document.getElementById('suggested-questions-container');
+    const buttons = document.querySelectorAll('.suggested-question-btn');
+    const chatInput = document.getElementById('chat-input');
+    
+    console.log('=== Suggested Questions Debug ===');
+    console.log('Container found:', !!container);
+    console.log('Container element:', container);
+    console.log('Buttons found:', buttons.length);
+    buttons.forEach((btn, index) => {
+        console.log(`Button ${index + 1}:`, {
+            text: btn.textContent,
+            question: btn.getAttribute('data-question'),
+            dataset: btn.dataset.question
+        });
+    });
+    console.log('Chat input found:', !!chatInput);
+    console.log('Event listeners attached:', container ? 'Yes (delegated)' : 'No container, using document');
+};
+
+/**
+ * Select AI model
+ */
+window.selectModel = (modelId, displayName) => {
+    selectedModel = modelId;
+    const displayElement = document.getElementById('current-model-display');
+    if (displayElement) {
+        displayElement.textContent = displayName;
+    }
+    console.log('Model selected:', modelId, displayName);
+    showToast(`Switched to ${displayName} model`, 'info');
+};
+
+/**
+ * Update suggested questions
+ */
+function updateSuggestedQuestions(suggestedFaqs) {
+    const container = document.getElementById('suggested-questions-container');
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    suggestedFaqs.forEach(faq => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'btn btn-outline-primary btn-sm suggested-question-btn';
+        button.setAttribute('data-question', faq.question);
+        button.textContent = faq.question;
+        container.appendChild(button);
+    });
+    
+    console.log('Updated suggested questions:', suggestedFaqs.length);
+}
+
+/**
+ * Display follow-up questions
+ */
+function displayFollowUpQuestions(questions) {
+    const chatMessages = document.getElementById('chat-messages');
+    if (!chatMessages || !questions || questions.length === 0) return;
+    
+    // Create follow-up container
+    const followUpDiv = document.createElement('div');
+    followUpDiv.className = 'follow-up-questions mt-3 mb-3';
+    followUpDiv.innerHTML = `
+        <div class="text-muted small mb-2">You might also ask:</div>
+        <div class="d-flex flex-wrap gap-2">
+            ${questions.map(q => `<button type="button" class="btn btn-sm btn-outline-secondary follow-up-btn" data-question="${q}">${q}</button>`).join('')}
+        </div>
+    `;
+    
+    chatMessages.appendChild(followUpDiv);
+    
+    // Add click handlers for follow-up buttons
+    followUpDiv.querySelectorAll('.follow-up-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            const question = this.getAttribute('data-question');
+            if (question) {
+                sendMessage(question);
+            }
+        });
+    });
+    
+    // Scroll to bottom
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+    
+    console.log('Displayed follow-up questions:', questions.length);
+}
+
 // Export functions for global use
 window.PCDSChatbot = {
     sendMessage: sendMessage,
     showToast: showToast,
-    copyToClipboard: copyToClipboard
+    copyToClipboard: copyToClipboard,
+    debugSuggestedQuestions: window.debugSuggestedQuestions,
+    selectModel: window.selectModel
 };
